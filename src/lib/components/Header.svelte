@@ -13,7 +13,7 @@
         /**
          * Home opens as a poster: the masthead mark sits top-center and the
          * header bar is off-screen. Once the mark has scrolled up past the
-         * header line it "docks" — the bar slides in with a small stroke
+         * header line it "docks" — the bar slides in with a small filled
          * rendering of the same mark top-left. Every other route shows the
          * header from the start.
          */
@@ -54,7 +54,7 @@
                         href={u('/')}
                         class="flex items-center gap-2.5 text-sm font-semibold tracking-tight"
                 >
-                        <Logo class="logo-stroke--icon h-7 w-auto shrink-0" />
+                        <Logo class="h-7 w-auto shrink-0" />
                         <span>{site.name}</span>
                         <span class="cursor-blink ml-0.5 text-accent" aria-hidden="true">_</span>
                 </a>

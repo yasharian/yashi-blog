@@ -1,21 +1,16 @@
 <script lang="ts">
 	/**
-	 * Yashi Days brand mark — a one-line portrait of Yashar, traced from a
-	 * photograph. Rendered through the `.logo-stroke` class (app.css), which
-	 * strips the baked-in fill and forces the stroke color instead, so the
-	 * artwork follows the active theme via `currentColor` / `--logo-stroke`
-	 * and scales from a 28px header icon to the full masthead poster.
-	 *
-	 * Size note: `--logo-stroke-width` is expressed in viewBox units
-	 * (canvas is 759x1041). The default (7) suits the ~300px masthead;
-	 * `.logo-stroke--icon` bumps it to 30 so hairlines stay visible at
-	 * icon sizes.
+	 * Yashi Days brand mark — a portrait of Yashar, traced from a photograph
+	 * as a single path. Rendered through the `.logo-fill` class (app.css),
+	 * which paints it as one solid silhouette with no stroke, so the mark
+	 * follows the active theme via `currentColor` / `--logo-fill` and scales
+	 * from a 28px header icon to the full masthead poster.
 	 */
 	let { class: klass = '' }: { class?: string } = $props();
 </script>
 
 <svg
-	class="logo-stroke {klass}"
+	class="logo-fill {klass}"
 	viewBox="0 0 759.127 1040.826"
 	xmlns="http://www.w3.org/2000/svg"
 	role="img"
