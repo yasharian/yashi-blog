@@ -1,5 +1,13 @@
 # Yashi Days
 
+> **⚠️ Required GitHub Pages setting — Source must be "GitHub Actions".**
+> Repo **Settings → Pages → Build and deployment → Source = GitHub Actions**
+> (**not** "Deploy from a branch"). With "Deploy from a branch" (main, `/` root),
+> GitHub runs Jekyll on the repo root and serves the rendered `README.md` as the
+> site index instead of the built `index.html`. After switching the Source,
+> re-run the workflow (**Actions → Deploy to GitHub Pages → Re-run all jobs**, or
+> push a commit) so the `build/` artifact is redeployed.
+
 A personal blog about **how we can make a good memory** — SvelteKit (Svelte 5) + Tailwind CSS
 v4 + mdsvex, fully prerendered to static HTML and deployed free on GitHub Pages.
 
