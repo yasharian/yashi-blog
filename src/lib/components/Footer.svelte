@@ -3,7 +3,15 @@
         import { assetUrl, u } from '$lib/utils/urls';
         import Logo from '$lib/components/Logo.svelte';
 
-        const year = new Date().getFullYear();
+        /**
+         * Copyright year in the author's timezone. Using the build machine's
+         * local/UTC year would print the previous year for a few hours after
+         * midnight on Jan 1 (CI runs in UTC), so the zone is pinned.
+         */
+        const year = new Intl.DateTimeFormat('en-US', {
+                year: 'numeric',
+                timeZone: 'Asia/Tehran'
+        }).format(new Date());
 
         /** Column 2 — page index. RSS is a file endpoint, so it goes through `u()`. */
         const pageLinks = [
