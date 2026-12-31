@@ -1,14 +1,16 @@
 /**
- * Central site configuration. The values below already match the
- * yasharian/yashi-blog project-pages deployment:
- *   canonical origin  = https://yasharian.github.io
- *   base path         = /yashi-blog  (injected by the deploy workflow)
+ * Central site configuration. The values below match the GitHub Pages
+ * project-pages deployment:
+ *   site.url  = https://yasharian.github.io/yashi-blog/ (full public base URL)
+ *   base path = /yashi-blog (injected by the deploy workflow as BASE_PATH)
  *
- * If you publish under a different domain, only change `site.url` here.
+ * `absolute()` in `$lib/utils/urls` avoids duplicating the base path when
+ * `site.url` already ends with it. There is currently no custom domain and
+ * no `static/CNAME`.
  */
 export const site = {
         name: 'Yashi Days',
-        url: 'https://yasharian.github.io',
+        url: 'https://yasharian.github.io/yashi-blog/',
         author: 'Yashar Alizadeh',
         description:
                 'Essays on how we make, keep, and retrieve good memories — techniques, notebooks, and small rituals worth repeating.',

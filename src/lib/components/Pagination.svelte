@@ -27,7 +27,7 @@
                 {#each pages as n (n)}
                         {#if n === page}
                                 <span
-                                        class="rounded-md border border-accent bg-accent px-3 py-1.5 font-medium text-white"
+                                        class="rounded-md border border-accent bg-accent px-3 py-1.5 font-medium text-accent-ink"
                                         aria-current="page">{n}</span
                                 >
                         {:else}

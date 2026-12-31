@@ -3,6 +3,7 @@
         import { nav, site } from '$lib/config';
         import { u } from '$lib/utils/urls';
         import Logo from '$lib/components/Logo.svelte';
+        import ThemeToggle from '$lib/components/ThemeToggle.svelte';
 
         const path = $derived(page.url.pathname);
         // Route-pattern identity — base-path independent (u('/') is compiled
@@ -45,7 +46,7 @@
 <svelte:window onscroll={measure} onresize={measure} />
 
 <header
-        class="sticky top-0 z-40 border-b border-line bg-paper/90 backdrop-blur transition-all duration-200
+        class="sticky top-0 z-40 border-b border-line bg-bg/90 backdrop-blur transition-all duration-200
                 {isHome && !docked ? 'pointer-events-none -translate-y-full opacity-0' : 'translate-y-0 opacity-100'}"
 >
         <div class="mx-auto flex h-14 max-w-4xl items-center justify-between px-4 sm:px-6">
@@ -64,11 +65,13 @@
                                         href={u(item.href)}
                                         aria-current={isActive(item.href) ? 'page' : undefined}
                                         class="transition-colors duration-200
-                                                {isActive(item.href) ? 'text-accent' : 'text-muted hover:text-ink'}"
+                                                {isActive(item.href) ? 'text-accent' : 'text-muted hover:text-text'}"
                                 >
                                         {item.label}
                                 </a>
                         {/each}
+
+                        <ThemeToggle />
 
                         <a
                                 href={u('/rss.xml')}

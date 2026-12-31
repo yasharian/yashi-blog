@@ -1,39 +1,49 @@
+import { asset, base } from '$app/paths';
 import { site } from '$lib/config';
 
 /**
- * Base path resolution that works in every context:
+ * URL helpers built on SvelteKit's `$app/paths` (`base` / `asset`).
  *
- * - SSR / prerender: SvelteKit builds the server bundle with Vite base '/'
- *   regardless of paths.base, so the deploy workflow's BASE_PATH env var is
- *   read at prerender time.
- * - Client: `import.meta.env.BASE_URL` is statically replaced from the Vite
- *   `base` setting (derived from paths.base).
+ * SvelteKit injects the configured `paths.base` (set from BASE_PATH in
+ * svelte.config.js) into `$app/paths` for both prerendering and the client
+ * bundle, so these helpers resolve identically in HTML, hydration and
+ * client-side navigation:
  *
- * Canonical URLs must carry the base path (e.g. /yashi-blog/…) because
- * SvelteKit's prerenderer runs with base='' and only rewrites href/src
- * attributes afterwards — meta-tag URLs would otherwise lose the prefix.
+ * - Project pages on GitHub Pages (BASE_PATH=/yashi-blog): `/yashi-blog/...`
+ * - Root deployments (BASE_PATH empty, e.g. a future custom domain): `/...`
  */
-const BASE_PATH = (
-        typeof process !== 'undefined' && process.env?.BASE_PATH
-                ? process.env.BASE_PATH
-                : import.meta.env.BASE_URL
-).replace(/\/$/, '');
 
 /**
- * Site-relative URL with the configured base path — use for hrefs.
+ * Site-relative URL with the configured base path — use for internal hrefs.
  * Example: u('/posts/foo') → '/yashi-blog/posts/foo' on project pages.
  */
 export function u(path = '/'): string {
-        return `${BASE_PATH}${path}`;
+        const clean =
+                path === '/' || path.endsWith('/') || /\.[a-z0-9]+$/i.test(path) ? path : `${path}/`;
+        return `${base}${clean}`;
 }
 
 /**
- * Absolute canonical URL (origin + base + path) — use for SEO tags,
+ * URL for a file in `static/` (images, etc.) via SvelteKit's asset helper.
+ * Example: assetUrl('/img/hero-days.svg') on project pages.
+ */
+export function assetUrl(file: string): string {
+        return asset(file as `/${string}`);
+}
+
+/**
+ * Absolute canonical URL (`site.url` + base + path) — use for SEO tags,
  * the RSS feed and the sitemap. Page paths get a trailing slash to match
  * the trailingSlash: 'always' output; file paths (rss.xml) are kept as-is.
+ *
+ * `site.url` is the full public base URL (it already includes `/yashi-blog`),
+ * so only append `base` when it is not already a suffix of `site.url` —
+ * otherwise the base path would be duplicated.
  */
 export function absolute(path = '/'): string {
         const clean =
                 path === '/' || path.endsWith('/') || /\.[a-z0-9]+$/i.test(path) ? path : `${path}/`;
-        return `${site.url}${BASE_PATH}${clean}`;
+        const siteUrl = site.url.replace(/\/+$/, '');
+        const baseSuffix = base && !siteUrl.endsWith(base) ? base : '';
+        return `${siteUrl}${baseSuffix}${clean}`;
 }

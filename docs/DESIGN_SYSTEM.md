@@ -5,20 +5,20 @@ Short version from the README: write in `src/posts/`, configure in
 `src/lib/config.ts`, styles in `src/app.css` and `src/lib/styles/figures.css`,
 markdown pipeline is build-time-only in `src/lib/server/`.
 
-The visual language is **neo-brutalist, terminal-inspired** — deliberately
-modeled on the Letta research index: mono-first typography, one orange accent,
-hairline structure, cardless layouts, imagery that does narrative work.
+The visual language is **warm, paper-and-ink, terminal-inspired** — deliberately
+modeled on the Letta research index: mono-first typography, a muted terracotta
+accent, hairline structure, cardless layouts, imagery that does narrative work.
 
 ## 1. Principles
 
 1. **Terminal, not dashboard.** Fira Code carries everything (headings, body,
    nav). Structure reads through hairlines and typographic hierarchy — never
    through boxes, shadows or fills.
-2. **One accent, used sparingly.** "Radioactive" orange `#EB5D00` marks dates,
-   active states and a few key moments. Everything else is neutral ink on
-   cool grey.
+2. **One accent, used sparingly.** Terracotta (`#E8C4B8` dark / `#96543A`
+   light) marks dates, active states and a few key moments. Everything else
+   is warm text on deep teal-ink (`#1C2626`) or warm paper (`#F2E8E2`).
 3. **Hairlines are the only border width.** 1px borders replace elevation:
-   no drop shadows, no soft blur rings. In dark mode (`#202020` canvas), a
+   no drop shadows, no soft blur rings. In dark mode (`#1C2626` canvas), a
    slightly lighter hairline ring is the sole surface separator.
 4. **Cardless by default.** Entries are rows in a single-column index,
    separated by hairline rules. Cards/boxes exist only where the box itself
@@ -26,34 +26,45 @@ hairline structure, cardless layouts, imagery that does narrative work.
 5. **Imagery must do narrative work.** A full-bleed, grainy, orange-sky
    landscape sits under the home heading; each essay gets a matching cover
    scene. If an image could be removed without loss, it is too weak.
-6. **System dark mode, no toggle.** `prefers-color-scheme` flips semantic CSS
-   variables; utilities like `bg-paper` / `text-ink` follow automatically.
+6. **Dark by default, toggleable.** `:root` holds the dark palette; light
+   applies via `[data-theme="light"]` or OS preference when no explicit
+   `data-theme="dark"` is set. The header toggle persists to localStorage and
+   an inline head script applies the stored theme before first paint.
 7. **Zero client bloat.** No analytics, no external fonts (Fontsource,
    self-hosted), no client-side markdown. The heaviest permitted client chunk
    is ≈33 kB.
 
 ## 2. Palette
 
-Tokens are defined once in `@theme` (src/app.css) and flipped for dark mode
-under `@media (prefers-color-scheme: dark)`. Always style with semantic tokens
-(`bg-paper`, `bg-surface`, `text-ink`, `text-muted`, `border-line`,
-`bg-accent`…) — never hardcode hex values in components.
+Tokens are defined once in `@theme` (src/app.css) as the dark palette and
+overridden for light under `:root[data-theme='light']` and
+`@media (prefers-color-scheme: light) { :root:not([data-theme='dark']) }`.
+Always style with semantic tokens (`bg-bg`, `bg-surface`, `bg-surface-2`,
+`text-text`, `text-muted`, `text-faint`, `border-line`, `border-line-subtle`,
+`bg-accent`, `text-accent-hover`, `text-accent-ink`…) — never hardcode hex
+values in components.
 
 | Token | Light | Dark | Used for |
 | --- | --- | --- | --- |
-| `paper` | `#d3d7db` | `#202020` | page background (cool pale grey / near-black) |
-| `surface` | `#c9ced2` | `#282828` | inset panels |
-| `raised` | `#dde0e3` | `#303030` | hover fills on grey areas |
-| `ink` | `#191c1e` | `#e9ebec` | primary text |
-| `muted` | `#565c61` | `#a2a8ad` | secondary text |
-| `line` | `#8e8e8e` | `#43474a` | canonical hairline border |
-| `line-soft` | `#adb2b6` | `#333739` | dense hairlines (tables, prose rules) |
-| `accent` | `#eb5d00` | `#ff6a0a` | links, dates, active states — the only color |
-| `accent-strong` | `#c24e00` | `#ff8333` | accent hover / emphasized |
-| `accent-soft` | `rgb(235 93 0 / 0.12)` | `rgb(255 106 10 / 0.14)` | subtle accent fills |
-| `codebg` | `#c4c9cd` | `#262626` | inline + block code |
+| `bg` | `#F2E8E2` | `#1C2626` | page background |
+| `surface` | `#EADCD4` | `#222E2E` | inset panels |
+| `surface-2` | `#E2D2C8` | `#283636` | raised fills, inline + block code |
+| `line` | `#C2AEA3` | `#3A4646` | canonical hairline border |
+| `line-subtle` | `#D8C8BF` | `#2E3A3A` | dense hairlines (tables, prose rules) |
+| `text` | `#1C2626` | `#E8E6E1` | primary text |
+| `muted` | `#6B5C54` | `#8A9695` | secondary text |
+| `faint` | `#9A887D` | `#5C6868` | tertiary text |
+| `accent` | `#96543A` | `#E8C4B8` | links, dates, active states |
+| `accent-hover` | `#7C442E` | `#F0D3C8` | accent hover / emphasized |
+| `accent-ink` | `#F2E8E2` | `#1C2626` | text on accent backgrounds |
+| `success` | `#15803D` | `#4ADE80` | success status |
+| `warning` | `#B45309` | `#FBBF24` | warning status |
+| `error` | `#B91C1C` | `#F87171` | error status |
+| `info` | `#1D4ED8` | `#60A5FA` | informational status |
+| `selection` | `#96543A33` | `#E8C4B833` | `::selection` fill |
+| `focus` | `#96543A` | `#E8C4B8` | focus ring |
 
-On `accent` backgrounds, always use `text-white` for text.
+On `accent` backgrounds, always use `text-accent-ink` for text.
 
 ## 3. Typography
 
@@ -86,7 +97,7 @@ Scale (Tailwind defaults unless noted):
 - Motion: 200ms color transitions + one memorable motion — the blinking
   terminal cursor after the wordmark (disabled under `prefers-reduced-motion`)
 - Progress bar: `h-0.5 bg-accent`, fixed to viewport top (`z-50`)
-- Header: `h-14`, `sticky`, `bg-paper/90 backdrop-blur`, `border-b border-line`
+- Header: `h-14`, `sticky`, `bg-bg/90 backdrop-blur`, `border-b border-line`
 - Content column: `max-w-4xl` for the page frame, `max-w-3xl` for prose,
   `max-w-2xl` for descriptions — the narrow, dense research-index width
 
@@ -129,8 +140,9 @@ Raw HTML is allowed inside markdown bodies for data figures. Classes live in
 Shiki runs **at build time** inside `svelte.config.js` (mdsvex highlight
 option), dual themes `github-light` / `github-dark` with `defaultColor: false`,
 so tokens emit both `--shiki-light` / `--shiki-dark` variables and CSS switches
-them under the same media query as the palette. Unknown languages fall back to
-plain text instead of failing the build.
+them with the same `data-theme` / OS-preference selectors as the palette.
+Code blocks use `surface-2` as their background. Unknown languages fall back
+to plain text instead of failing the build.
 
 ## 8. Anchors, footnotes & the TOC contract
 
@@ -188,8 +200,12 @@ src/
 2. **Base path everywhere.** Internal links go through `u(path)`
    (`$lib/utils/urls`); canonical/absolute URLs go through `absolute(path)`.
    Never write a raw `/posts/…` href. The deploy workflow injects
-   `BASE_PATH=/<repo-name>` for project pages; `urls.ts` reads it via
-   `process.env` on the server and `import.meta.env.BASE_URL` on the client.
+   `BASE_PATH=/yashi-blog` for this project page (empty only for root
+   deployments such as `user.github.io` repos or a future custom domain);
+   `urls.ts` resolves internal links from `$app/paths` (`base`) and static
+   files with `asset()`. `site.url` is the full public base URL
+   (`https://yasharian.github.io/yashi-blog/`); `absolute()` does not
+   duplicate the base path when it is already a suffix of `site.url`.
 3. **Pagination is path-based.** Query-string pagination cannot be prerendered.
    `/page/[n]` enumerates its entries at build time; pages appear
    automatically once there are more posts than `POSTS_PER_PAGE`.

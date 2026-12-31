@@ -21,7 +21,7 @@
                 {data.posts.length === 1 ? 'essay' : 'essays'} with this tag ·
                 <a
                         href={u('/tags')}
-                        class="text-accent transition-colors duration-200 hover:text-accent-strong">all tags</a
+                        class="text-accent transition-colors duration-200 hover:text-accent-hover">all tags</a
                 >
         </p>
 </section>

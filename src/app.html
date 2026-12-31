@@ -2,18 +2,28 @@
 <html lang="en">
         <head>
                 <meta charset="utf-8" />
+                <script>
+                        (function () {
+                                try {
+                                        var theme = localStorage.getItem('theme');
+                                        if (theme === 'light' || theme === 'dark') {
+                                                document.documentElement.dataset.theme = theme;
+                                        }
+                                } catch (e) {}
+                        })();
+                </script>
                 <link rel="icon" href="%sveltekit.assets%/favicon.svg" />
                 <meta name="viewport" content="width=device-width, initial-scale=1" />
-                <meta name="color-scheme" content="light dark" />
+                <meta name="color-scheme" content="dark light" />
                 <meta
                         name="theme-color"
                         media="(prefers-color-scheme: light)"
-                        content="#d3d7db"
+                        content="#F2E8E2"
                 />
                 <meta
                         name="theme-color"
                         media="(prefers-color-scheme: dark)"
-                        content="#202020"
+                        content="#1C2626"
                 />
                 <meta name="generator" content="SvelteKit" />
                 %sveltekit.head%

@@ -86,7 +86,7 @@
                                                                         >// newer</span
                                                                 >
                                                                 <span
-                                                                        class="text-accent transition-colors duration-200 group-hover:text-accent-strong"
+                                                                        class="text-accent transition-colors duration-200 group-hover:text-accent-hover"
                                                                         >← {data.newer.title}</span
                                                                 >
                                                         </a>
@@ -101,7 +101,7 @@
                                                                         >// older</span
                                                                 >
                                                                 <span
-                                                                        class="text-accent transition-colors duration-200 group-hover:text-accent-strong"
+                                                                        class="text-accent transition-colors duration-200 group-hover:text-accent-hover"
                                                                         >{data.older.title} →</span
                                                                 >
                                                         </a>

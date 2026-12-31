@@ -33,8 +33,8 @@ jobs:
       - name: Build site
         run: npm run build
         env:
-          # Project pages live under /<repo-name>; user.github.io repos get none.
-          BASE_PATH: /${{ github.event.repository.name }}
+          # This site is a project page: https://yasharian.github.io/yashi-blog/
+          BASE_PATH: /yashi-blog
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

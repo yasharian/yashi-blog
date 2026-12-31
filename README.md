@@ -54,17 +54,86 @@ raw HTML (`<figure class="fig fig--wide aes">…`) is allowed for data figures.
 2. Repo **Settings → Pages → Source: GitHub Actions**.
 3. Push — the included workflow builds and deploys automatically.
 
+### Current deployment URL
+
+This site is served as a GitHub Pages project page at
+**https://yasharian.github.io/yashi-blog/**:
+
+- The workflow sets `BASE_PATH=/yashi-blog` and `site.url` in
+  `src/lib/config.ts` is `https://yasharian.github.io/yashi-blog/`.
+- Canonical/Open Graph/Twitter meta tags, RSS, `sitemap.xml` and
+  `static/robots.txt` all use `https://yasharian.github.io/yashi-blog/`.
+- There is no `static/CNAME` and no custom domain configured.
+
+### Optional future reference (not currently active): custom domain `yasharian.ir`
+
+`yasharian.ir` is **not configured** for this site right now. Do not add a
+CNAME file or point DNS at GitHub Pages unless you decide to migrate; the
+notes below are only a reference for that future change.
+
+If you later switch to `https://yasharian.ir`:
+
+1. Add `static/CNAME` containing exactly `yasharian.ir`.
+2. Change `site.url` in `src/lib/config.ts` to `https://yasharian.ir/` and
+   update the sitemap URL in `static/robots.txt` to
+   `https://yasharian.ir/sitemap.xml`.
+3. Custom domains are served from the site root, so the base path must be
+   empty: remove/empty `BASE_PATH` in `.github/workflows/deploy.yml` (it must
+   **not** stay `/yashi-blog` for a custom domain).
+4. In GitHub, open **Settings → Pages → Custom domain**, enter
+   `yasharian.ir`, and save. Do this before/while configuring DNS.
+5. At the registrar/DNS provider, set these records:
+
+   | Type | Name / Host | Value |
+   | --- | --- | --- |
+   | A | `@` | `185.199.108.153` |
+   | A | `@` | `185.199.109.153` |
+   | A | `@` | `185.199.110.153` |
+   | A | `@` | `185.199.111.153` |
+   | CNAME | `www` | `yasharian.github.io` |
+
+   Optional IPv6 records:
+
+   | Type | Name / Host | Value |
+   | --- | --- | --- |
+   | AAAA | `@` | `2606:50c0:8000::153` |
+   | AAAA | `@` | `2606:50c0:8001::153` |
+   | AAAA | `@` | `2606:50c0:8002::153` |
+   | AAAA | `@` | `2606:50c0:8003::153` |
+
+   GitHub Pages does **not** host DNS or provide nameservers; keep the
+   domain at its registrar/DNS provider and keep the registrar's nameservers.
+6. Once DNS resolves and GitHub issues the certificate, enable **Enforce
+   HTTPS** in **Settings → Pages**.
+7. Verify DNS:
+
+   ```bash
+   # Apex A records — expect the four 185.199.10x.153 addresses
+   dig +short yasharian.ir A
+
+   # www CNAME — expect yasharian.github.io.
+   dig +short www.yasharian.ir CNAME
+
+   # Optional AAAA records
+   dig +short yasharian.ir AAAA
+   ```
+
 ### ⚠️ Change before deploying
 
 | What | Where | To what |
 | --- | --- | --- |
-| Canonical site URL | `src/lib/config.ts` → `site.url` | `https://<user>.github.io` (or your domain) |
-| Base path | automatic | the workflow sets `BASE_PATH=/<repo-name>` for project pages; `user.github.io` repos get none |
+| Canonical site URL | `src/lib/config.ts` → `site.url` | `https://yasharian.github.io/yashi-blog/` |
+| Base path | `.github/workflows/deploy.yml` → `BASE_PATH` | `/yashi-blog` (project page; only empty for a root deployment such as a custom domain) |
+| Custom domain file | `static/CNAME` | none currently; `yasharian.ir` only if the optional custom-domain migration is done |
 | Giscus repo/IDs | `src/lib/config.ts` → `giscus` | values from https://giscus.app (enable Discussions first) |
 | Author name | `src/lib/config.ts` → `site.author` | your name |
 | About page text | `src/routes/about/+page.svelte` | your story |
 
-Test a subpath build locally: `BASE_PATH=/my-repo npm run build && npm run preview`.
+Test the production build locally:
+`BASE_PATH=/yashi-blog npm run build && npm run preview`. Check that
+`build/CNAME` does not exist, canonical URLs start with
+`https://yasharian.github.io/yashi-blog/`, and asset links include
+`/yashi-blog/`.
 
 ## Structure
 

@@ -45,7 +45,7 @@
 
                 <p class="mt-10 text-sm text-muted">
                         Want to browse instead?
-                        <a href={u('/')} class="text-accent transition-colors duration-200 hover:text-accent-strong"
+                        <a href={u('/')} class="text-accent transition-colors duration-200 hover:text-accent-hover"
                             >Start with the newest essay</a
                         >.
                 </p>

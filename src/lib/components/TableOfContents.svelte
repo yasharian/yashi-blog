@@ -41,7 +41,7 @@
                                                         : 'pl-3'}
                                                         {activeId === item.id
                                                         ? 'border-accent text-accent'
-                                                        : 'border-line-soft text-muted hover:text-ink'}"
+                                                        : 'border-line-subtle text-muted hover:text-text'}"
                                         >
                                                 {item.text}
                                         </a>

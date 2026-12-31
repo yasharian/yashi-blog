@@ -182,9 +182,16 @@ const config = {
                         // pages appear automatically once there are more than POSTS_PER_PAGE.
                         handleUnseenRoutes: 'ignore'
                 },
-                // Set automatically by the GitHub Actions workflow for project pages
-                // (e.g. BASE_PATH=/yashi-blog). Empty for user.github.io repos.
-                paths: { base: process.env.BASE_PATH || '' }
+                // Set by the GitHub Actions workflow for project pages
+                // (BASE_PATH=/yashi-blog). Empty for user.github.io repos and
+                // root-deployed custom domains (see README → optional custom domain).
+                paths: {
+                        base: (process.env.BASE_PATH || '').replace(/\/+$/, ''),
+                        // Always emit root-relative asset/link URLs with the base path
+                        // (never page-relative "./" or "../" paths), so server renders,
+                        // prerendered HTML and hydration all agree on the same URL.
+                        relative: false
+                }
         }
 };
 

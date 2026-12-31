@@ -1,5 +1,5 @@
 <script lang="ts">
-        import { u } from '$lib/utils/urls';
+        import { assetUrl } from '$lib/utils/urls';
 
         /**
          * Covers live in static/img/ as flat, grainy SVG scenes
@@ -12,7 +12,7 @@
 
 {#if file}
         <figure class="fig fig--hero">
-                <img src={u(`/img/${file}`)} {alt} decoding="async" />
+                <img src={assetUrl(`/img/${file}`)} {alt} decoding="async" />
                 {#if title}
                         <figcaption>{title}</figcaption>
                 {/if}

@@ -4,11 +4,13 @@
 /* ---------------------------------------------------------------------------
    Yashi Days design tokens (Tailwind v4 @theme).
 
-   Neo-brutalist, terminal-inspired system — mono-first typography (Fira
-   Code), a single "radioactive" orange accent (#EB5D00), and hairline
-   structure (1px borders are the ONLY border width; there are no drop
-   shadows — elevation reads through hairlines alone). The same semantic
-   variables flip for dark mode (#202020 canvas) under prefers-color-scheme.
+   Warm, paper-and-ink system — mono-first typography (Fira Code), a muted
+   terracotta accent, and hairline structure (1px borders are the ONLY border
+   width; there are no drop shadows — elevation reads through hairlines alone).
+
+   Dark is the default palette on :root. Light applies when explicitly selected
+   via :root[data-theme="light"], or when the OS prefers light while no
+   explicit data-theme="dark" is set (hybrid Option C / Option B).
 --------------------------------------------------------------------------- */
 @theme {
         /* Mono-first: Fira Code carries headings, body, nav — everything. */
@@ -17,34 +19,73 @@
         --font-mono: 'Fira Code', ui-monospace, SFMono-Regular, 'SF Mono', Menlo,
                 Consolas, 'Liberation Mono', monospace;
 
-        /* Light surfaces — cool, pale grey; hairlines are #8e8e8e. */
-        --color-paper: #d3d7db;
-        --color-surface: #c9ced2;
-        --color-raised: #dde0e3;
-        --color-ink: #191c1e;
-        --color-muted: #565c61;
-        --color-line: #8e8e8e;
-        --color-line-soft: #adb2b6;
-        --color-accent: #eb5d00;
-        --color-accent-strong: #c24e00;
-        --color-accent-soft: rgb(235 93 0 / 0.12);
-        --color-codebg: #c4c9cd;
+        /* Dark palette (default :root) */
+        --color-bg: #1c2626;
+        --color-surface: #222e2e;
+        --color-surface-2: #283636;
+        --color-line: #3a4646;
+        --color-line-subtle: #2e3a3a;
+        --color-text: #e8e6e1;
+        --color-muted: #8a9695;
+        --color-faint: #5c6868;
+        --color-accent: #e8c4b8;
+        --color-accent-hover: #f0d3c8;
+        --color-accent-ink: #1c2626;
+        --color-success: #4ade80;
+        --color-warning: #fbbf24;
+        --color-error: #f87171;
+        --color-info: #60a5fa;
+        --color-selection: #e8c4b833;
+        --color-focus: #e8c4b8;
 }
 
-@media (prefers-color-scheme: dark) {
-        :root {
-                /* Near-black canvas; separation comes from hairline rings. */
-                --color-paper: #202020;
-                --color-surface: #282828;
-                --color-raised: #303030;
-                --color-ink: #e9ebec;
-                --color-muted: #a2a8ad;
-                --color-line: #43474a;
-                --color-line-soft: #333739;
-                --color-accent: #ff6a0a;
-                --color-accent-strong: #ff8333;
-                --color-accent-soft: rgb(255 106 10 / 0.14);
-                --color-codebg: #262626;
+:root {
+        color-scheme: dark;
+}
+
+/* Explicit light theme */
+:root[data-theme='light'] {
+        color-scheme: light;
+        --color-bg: #f2e8e2;
+        --color-surface: #eadcd4;
+        --color-surface-2: #e2d2c8;
+        --color-line: #c2aea3;
+        --color-line-subtle: #d8c8bf;
+        --color-text: #1c2626;
+        --color-muted: #6b5c54;
+        --color-faint: #9a887d;
+        --color-accent: #96543a;
+        --color-accent-hover: #7c442e;
+        --color-accent-ink: #f2e8e2;
+        --color-success: #15803d;
+        --color-warning: #b45309;
+        --color-error: #b91c1c;
+        --color-info: #1d4ed8;
+        --color-selection: #96543a33;
+        --color-focus: #96543a;
+}
+
+/* OS light preference applies only when the user has not explicitly chosen dark */
+@media (prefers-color-scheme: light) {
+        :root:not([data-theme='dark']) {
+                color-scheme: light;
+                --color-bg: #f2e8e2;
+                --color-surface: #eadcd4;
+                --color-surface-2: #e2d2c8;
+                --color-line: #c2aea3;
+                --color-line-subtle: #d8c8bf;
+                --color-text: #1c2626;
+                --color-muted: #6b5c54;
+                --color-faint: #9a887d;
+                --color-accent: #96543a;
+                --color-accent-hover: #7c442e;
+                --color-accent-ink: #f2e8e2;
+                --color-success: #15803d;
+                --color-warning: #b45309;
+                --color-error: #b91c1c;
+                --color-info: #1d4ed8;
+                --color-selection: #96543a33;
+                --color-focus: #96543a;
         }
 }
 
@@ -54,8 +95,8 @@
         }
 
         body {
-                background-color: var(--color-paper);
-                color: var(--color-ink);
+                background-color: var(--color-bg);
+                color: var(--color-text);
                 font-family: var(--font-sans);
                 /* Full-bleed imagery without horizontal scrollbars. */
                 overflow-x: clip;
@@ -63,12 +104,12 @@
         }
 
         ::selection {
-                background-color: var(--color-accent);
-                color: #ffffff;
+                background-color: var(--color-selection);
+                color: var(--color-text);
         }
 
         :focus-visible {
-                outline: 2px solid var(--color-accent);
+                outline: 2px solid var(--color-focus);
                 outline-offset: 2px;
         }
 }
@@ -89,7 +130,7 @@
 .prose {
         font-size: 0.9375rem;
         line-height: 1.8;
-        color: var(--color-ink);
+        color: var(--color-text);
 }
 
 .prose > * + * {
@@ -121,7 +162,7 @@
         font-size: 1.3em;
         margin-top: 2.2em;
         padding-bottom: 0.3em;
-        border-bottom: 1px solid var(--color-line-soft);
+        border-bottom: 1px solid var(--color-line-subtle);
 }
 
 .prose h3 {
@@ -144,13 +185,13 @@
 }
 
 .prose a:hover {
-        color: var(--color-accent-strong);
+        color: var(--color-accent-hover);
         text-decoration-color: currentColor;
 }
 
 .prose strong {
         font-weight: 600;
-        color: var(--color-ink);
+        color: var(--color-text);
 }
 
 .prose ul,
@@ -182,7 +223,7 @@
 
 .prose hr {
         border: none;
-        border-top: 1px solid var(--color-line-soft);
+        border-top: 1px solid var(--color-line-subtle);
         margin: 2.6em 0;
 }
 
@@ -193,16 +234,16 @@
 .prose code {
         font-family: var(--font-mono);
         font-size: 0.85em;
-        background-color: var(--color-codebg);
-        border: 1px solid var(--color-line-soft);
+        background-color: var(--color-surface-2);
+        border: 1px solid var(--color-line-subtle);
         border-radius: 4px;
         padding: 0.15em 0.4em;
 }
 
 /* Fenced code blocks (Shiki output) */
 .prose pre {
-        background-color: var(--color-codebg);
-        border: 1px solid var(--color-line-soft);
+        background-color: var(--color-surface-2);
+        border: 1px solid var(--color-line-subtle);
         border-radius: 6px;
         padding: 1rem 1.15rem;
         overflow-x: auto;
@@ -220,16 +261,21 @@
 
 /* Shiki dual themes: variables only (defaultColor: false) */
 .shiki {
-        background-color: var(--color-codebg) !important;
+        background-color: var(--color-surface-2) !important;
 }
 
+/* Dark is the default, matching the default :root palette. */
 .shiki code .line span {
+        color: var(--shiki-dark);
+}
+
+:root[data-theme='light'] .shiki code .line span {
         color: var(--shiki-light);
 }
 
-@media (prefers-color-scheme: dark) {
-        .shiki code .line span {
-                color: var(--shiki-dark);
+@media (prefers-color-scheme: light) {
+        :root:not([data-theme='dark']) .shiki code .line span {
+                color: var(--shiki-light);
         }
 }
 
@@ -252,7 +298,7 @@
 
 .prose tbody td {
         padding: 0.55em 0.8em;
-        border-bottom: 1px solid var(--color-line-soft);
+        border-bottom: 1px solid var(--color-line-subtle);
 }
 
 .prose tbody tr:last-child td {
@@ -263,7 +309,7 @@
 .prose .footnotes {
         margin-top: 2.6em;
         padding-top: 1.2em;
-        border-top: 1px solid var(--color-line-soft);
+        border-top: 1px solid var(--color-line-subtle);
         font-size: 0.85em;
         color: var(--color-muted);
 }

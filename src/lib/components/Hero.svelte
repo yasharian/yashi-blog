@@ -1,5 +1,5 @@
 <script lang="ts">
-        import { u } from '$lib/utils/urls';
+        import { assetUrl } from '$lib/utils/urls';
 
         /**
          * Full-bleed hero scene under the page heading — the Letta-research
@@ -12,7 +12,7 @@
 
 <figure class="full-bleed fig fig--bleed border-y border-line">
         <img
-                src={u(src)}
+                src={assetUrl(src)}
                 alt="Flat, grainy scene of a low sun sinking behind layered rocky ridges under an orange evening sky"
                 class="block h-[42vh] min-h-64 w-full object-cover sm:h-[46vh]"
                 loading="eager"
