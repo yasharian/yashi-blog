@@ -22,3 +22,6 @@ Thumbs.db
 # Vite
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
+
+# Large source art — only the web-sized derivative in static/img is published
+static/Retro Brain Eye Emblem.png

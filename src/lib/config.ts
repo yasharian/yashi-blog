@@ -40,3 +40,28 @@ export const giscus = {
         inputPosition: 'top',
         lang: 'en'
 } as const;
+
+/**
+ * Footer artwork — a 16:9 scene shown as a full-bleed band at the top of the
+ * footer. The scene is composed with its subject at the bottom, so the band
+ * renders it `object-bottom` to keep that subject on the band's lower edge.
+ * This SVG is a placeholder; replace it with the generated PNG when ready.
+ */
+export const footerArt = '/img/footer-scene.svg';
+
+/**
+ * Footer contact/social links, rendered in this order. Any entry with an empty
+ * `href` is simply hidden; `phone` and `email` may be given with or without
+ * their `tel:` / `mailto:` scheme (a bare value gets the scheme added).
+ */
+export const footerLinks = [
+        { label: 'phone', href: 'tel:+989912012183' },
+        { label: 'email', href: 'mailto:yasharian1383@gmail.com' },
+        { label: 'linkedin', href: 'https://www.linkedin.com/in/yashar-alizadeh-66aa63288/' },
+        { label: 'github', href: 'https://github.com/yasharian' }
+] as const;
+
+/** External projects shown in the footer, each with a small square icon. */
+export const footerProjects = [
+        { name: 'Hobbab', href: 'https://hobbab.ir', icon: '/img/hobbab-emblem.png' }
+] as const;

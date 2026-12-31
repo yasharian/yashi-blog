@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" role="img" aria-labelledby="t">
+  <title id="t">Placeholder footer artwork — a low retro-futurist horizon with the subject weighted to the bottom edge</title>
+  <!--
+    PLACEHOLDER for the generated 16:9 footer artwork.
+    Swap this file for the real artwork and point `footerArt` in
+    src/lib/config.ts at it. Composition contract: 16:9, and all
+    meaningful subject matter sits in the LOWER part of the frame,
+    because the footer band crops with `object-bottom`.
+    Palette is limited to the five approved brand colours.
+  -->
+  <defs>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch" seed="11"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.4 0"/>
+    </filter>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1C2626"/>
+      <stop offset="0.58" stop-color="#2A323C"/>
+      <stop offset="1" stop-color="#343D61"/>
+    </linearGradient>
+    <linearGradient id="disc" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E8C4B8"/>
+      <stop offset="0.62" stop-color="#AD503D"/>
+      <stop offset="1" stop-color="#AD503D"/>
+    </linearGradient>
+    <clipPath id="frame"><rect width="1920" height="1080"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <rect width="1920" height="1080" fill="url(#sky)"/>
+
+    <!-- distant orbital hairlines, high and faint: no subject matter up here -->
+    <g stroke="#D0C0A5" stroke-opacity="0.18" fill="none" stroke-width="2">
+      <path d="M120 250 C 520 150, 1400 150, 1800 250"/>
+      <path d="M120 320 C 560 210, 1360 210, 1800 320"/>
+      <ellipse cx="1460" cy="210" rx="188" ry="74"/>
+    </g>
+
+    <!-- low disc resting on the horizon: the focal point, bottom-weighted -->
+    <circle cx="700" cy="792" r="212" fill="url(#disc)"/>
+    <circle cx="700" cy="792" r="212" fill="none" stroke="#1C2626" stroke-width="10"/>
+    <circle cx="700" cy="792" r="140" fill="none" stroke="#1C2626" stroke-opacity="0.35" stroke-width="6"/>
+
+    <!-- terraced paper ridges stacked along the bottom edge -->
+    <path d="M0 1080 L0 900 L186 856 L372 902 L556 848 L742 890 L930 842 L1118 886 L1306 838 L1502 880 L1690 840 L1920 878 L1920 1080 Z" fill="#1C2626"/>
+    <path d="M0 1080 L0 984 L206 950 L414 990 L620 944 L828 986 L1038 940 L1246 982 L1456 938 L1666 980 L1878 942 L1920 950 L1920 1080 Z" fill="#343D61"/>
+    <path d="M0 1080 L0 1038 L242 1014 L486 1044 L728 1010 L972 1042 L1216 1008 L1460 1040 L1704 1006 L1920 1030 L1920 1080 Z" fill="#AD503D"/>
+    <path d="M0 1080 L0 1064 L300 1050 L602 1070 L904 1048 L1206 1068 L1508 1046 L1810 1066 L1920 1058 L1920 1080 Z" fill="#D0C0A5"/>
+
+    <!-- one selective blush accent rule along the base -->
+    <rect x="0" y="1074" width="1920" height="6" fill="#E8C4B8"/>
+
+    <rect width="1920" height="1080" filter="url(#grain)" opacity="0.5"/>
+  </g>
+</svg>
