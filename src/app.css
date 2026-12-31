@@ -291,6 +291,56 @@
 }
 
 /* ---------------------------------------------------------------------------
+   Logo — the brand mark is a single traced path that ships with a baked-in
+   white fill. `.logo-stroke` overrides that at render time: the path is
+   drawn purely as hairline strokes whose color is forced through
+   `--logo-stroke` (defaulting to currentColor, so it follows the theme).
+   `--logo-stroke-width` is in viewBox units (canvas 759x1041):
+     - default 7  → ~2px screen lines at masthead size (~300px tall)
+     - 30         → keeps hairlines visible at icon sizes (~24-28px tall)
+--------------------------------------------------------------------------- */
+.logo-stroke,
+.logo-stroke path {
+        fill: none !important;
+        stroke: var(--logo-stroke, currentColor) !important;
+        stroke-width: var(--logo-stroke-width, 7) !important;
+        stroke-linecap: round !important;
+        stroke-linejoin: round !important;
+}
+
+/* Force the mark into the single accent color (masthead poster). */
+.logo-stroke--accent {
+        --logo-stroke: var(--color-accent);
+}
+
+/* Thicker viewBox stroke so tiny renders stay visible. */
+.logo-stroke--icon {
+        --logo-stroke-width: 30;
+}
+
+/* Poster entrance for the masthead mark — one quiet motion, then stillness. */
+.logo-masthead .logo-stroke {
+        animation: logo-rise 500ms ease-out both;
+}
+
+@keyframes logo-rise {
+        from {
+                opacity: 0;
+                transform: translateY(12px);
+        }
+        to {
+                opacity: 1;
+                transform: none;
+        }
+}
+
+@media (prefers-reduced-motion: reduce) {
+        .logo-masthead .logo-stroke {
+                animation: none;
+        }
+}
+
+/* ---------------------------------------------------------------------------
    Motion — a small number of memorable motions, nothing ornamental.
 --------------------------------------------------------------------------- */
 
