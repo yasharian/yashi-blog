@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yasharian.github.io/yashi-blog/sitemap.xml
