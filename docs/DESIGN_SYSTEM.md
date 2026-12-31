@@ -1,19 +1,34 @@
-# Yashi Block — Design System & Architecture
+# Yashi Days — Design System & Architecture
 
 The full rulebook for how this blog looks and how its markdown pipeline works.
 Short version from the README: write in `src/posts/`, configure in
 `src/lib/config.ts`, styles in `src/app.css` and `src/lib/styles/figures.css`,
 markdown pipeline is build-time-only in `src/lib/server/`.
 
+The visual language is **neo-brutalist, terminal-inspired** — deliberately
+modeled on the Letta research index: mono-first typography, one orange accent,
+hairline structure, cardless layouts, imagery that does narrative work.
+
 ## 1. Principles
 
-1. **Warm paper, not dashboard white.** The palette is a warm off-white paper
-   with terracotta accents. It should feel like a well-kept notebook.
-2. **One column of prose, everything else is furniture.** The reading column is
-   `max-w-3xl` (48rem). Navigation, TOC and cards are subordinate.
-3. **System dark mode, no toggle.** `prefers-color-scheme` flips semantic CSS
+1. **Terminal, not dashboard.** Fira Code carries everything (headings, body,
+   nav). Structure reads through hairlines and typographic hierarchy — never
+   through boxes, shadows or fills.
+2. **One accent, used sparingly.** "Radioactive" orange `#EB5D00` marks dates,
+   active states and a few key moments. Everything else is neutral ink on
+   cool grey.
+3. **Hairlines are the only border width.** 1px borders replace elevation:
+   no drop shadows, no soft blur rings. In dark mode (`#202020` canvas), a
+   slightly lighter hairline ring is the sole surface separator.
+4. **Cardless by default.** Entries are rows in a single-column index,
+   separated by hairline rules. Cards/boxes exist only where the box itself
+   is the interaction (pagination, buttons).
+5. **Imagery must do narrative work.** A full-bleed, grainy, orange-sky
+   landscape sits under the home heading; each essay gets a matching cover
+   scene. If an image could be removed without loss, it is too weak.
+6. **System dark mode, no toggle.** `prefers-color-scheme` flips semantic CSS
    variables; utilities like `bg-paper` / `text-ink` follow automatically.
-4. **Zero client bloat.** No analytics, no external fonts (Fontsource,
+7. **Zero client bloat.** No analytics, no external fonts (Fontsource,
    self-hosted), no client-side markdown. The heaviest permitted client chunk
    is ≈33 kB.
 
@@ -26,55 +41,69 @@ under `@media (prefers-color-scheme: dark)`. Always style with semantic tokens
 
 | Token | Light | Dark | Used for |
 | --- | --- | --- | --- |
-| `paper` | `#faf6ef` | `#161311` | page background |
-| `surface` | `#fffdf8` | `#1e1a17` | cards, raised elements |
-| `ink` | `#29241d` | `#eae3d6` | primary text |
-| `muted` | `#756b5e` | `#a89e8f` | secondary text |
-| `line` | `#e7dfd1` | `#2e2823` | borders, dividers |
-| `accent` | `#b4531f` | `#e69258` | links, highlights, active states |
-| `accent-strong` | `#8f3f13` | `#f2b184` | accent hover / emphasized |
-| `accent-soft` | `#f5e6d8` | `#2b211a` | chips, soft backgrounds |
-| `codebg` | `#f3eee4` | `#211c18` | inline + block code |
+| `paper` | `#d3d7db` | `#202020` | page background (cool pale grey / near-black) |
+| `surface` | `#c9ced2` | `#282828` | inset panels |
+| `raised` | `#dde0e3` | `#303030` | hover fills on grey areas |
+| `ink` | `#191c1e` | `#e9ebec` | primary text |
+| `muted` | `#565c61` | `#a2a8ad` | secondary text |
+| `line` | `#8e8e8e` | `#43474a` | canonical hairline border |
+| `line-soft` | `#adb2b6` | `#333739` | dense hairlines (tables, prose rules) |
+| `accent` | `#eb5d00` | `#ff6a0a` | links, dates, active states — the only color |
+| `accent-strong` | `#c24e00` | `#ff8333` | accent hover / emphasized |
+| `accent-soft` | `rgb(235 93 0 / 0.12)` | `rgb(255 106 10 / 0.14)` | subtle accent fills |
+| `codebg` | `#c4c9cd` | `#262626` | inline + block code |
 
-On `accent` backgrounds, always use `text-[#fffdf8]` for text.
+On `accent` backgrounds, always use `text-white` for text.
 
 ## 3. Typography
 
+Mono-first: Fira Code is the voice of the whole site ("robotic feel") —
+headings, body, nav, meta. Ligatures and the uniform grid give the page its
+terminal character.
+
 | Role | Font | Notes |
 | --- | --- | --- |
-| Body & UI | Inter (400/500/600/700) | `--font-sans` |
-| Code | Fira Code (400/600) | `--font-mono` |
+| Everything | Fira Code (400/500/600/700) | `--font-sans` = `--font-mono` |
 
 Scale (Tailwind defaults unless noted):
 
-- Page h1: `text-3xl sm:text-4xl font-semibold tracking-tight`
-- Post body: `.prose` base `1.0625rem/1.75`
-- Prose h2: `1.5em`, bottom hairline; h3: `1.2em` — both get
-  `scroll-margin-top: 5.5rem` so sticky-header anchors land correctly
-- Small caps labels: `text-xs uppercase tracking-widest text-accent`
-- Meta text (dates, reading time): `text-sm text-muted`
+- Page h1: `text-3xl sm:text-4xl font-semibold tracking-tight`, short titles
+  carry a literal `#` prefix (`# tags`, `# all essays`) like the research index
+- Eyebrow labels: `text-xs text-accent` with a `//` comment prefix
+- Post body: `.prose` base `0.9375rem/1.8` — small, tight, narrow column
+- Prose h2: `1.3em`, bottom hairline, rendered with an accent `# ` prompt;
+  h3: `1.1em` with `## ` — both get `scroll-margin-top: 5.5rem` so
+  sticky-header anchors land correctly
+- Meta text (dates, reading time): `text-xs text-muted`; entry dates are
+  `text-accent` (dates are prominently featured, research-index style)
 
 ## 4. Shape & elevation
 
-- Cards: `rounded-2xl border border-line bg-surface shadow-card`, hover
-  `hover:-translate-y-0.5`
-- Chips/buttons: `rounded-lg`; tag chips use `.tag-chip` (app.css)
+- **No cards, no shadows, no lift-on-hover.** Post entries are hairline-ruled
+  rows (`border-b border-line`); hover is a 200ms color shift only
+- Buttons/pagination: `rounded-md border border-line`, flat; hover shifts
+  border/text to accent over 200ms
+- Motion: 200ms color transitions + one memorable motion — the blinking
+  terminal cursor after the wordmark (disabled under `prefers-reduced-motion`)
 - Progress bar: `h-0.5 bg-accent`, fixed to viewport top (`z-50`)
-- Header: `h-14`, `sticky`, `bg-paper/85 backdrop-blur`, `border-b border-line`
+- Header: `h-14`, `sticky`, `bg-paper/90 backdrop-blur`, `border-b border-line`
+- Content column: `max-w-4xl` for the page frame, `max-w-3xl` for prose,
+  `max-w-2xl` for descriptions — the narrow, dense research-index width
 
 ## 5. Components inventory
 
 | Component | Path | Notes |
 | --- | --- | --- |
-| `Seo` | `src/lib/components/Seo.svelte` | svelte-meta-tags wrapper; appends `— Yashi Block` to titles on all pages except `/` |
-| `Header` / `Footer` | `src/lib/components/` | nav from `$lib/config`; RSS icon links to `/rss.xml` |
-| `PostCard` | `src/lib/components/` | date · reading time · title · description · tags |
-| `PostList` | `src/lib/components/` | 1-col mobile, 2-col `sm:` |
-| `Pagination` | `src/lib/components/` | path-based: page 1 = `/`, page n = `/page/n`; hidden when `pageCount <= 1` |
-| `TagChips` | `src/lib/components/` | `#tag` chips linking to `/tags/<tag>` |
-| `TableOfContents` | `src/lib/components/` | h2/h3, sticky in post aside, IntersectionObserver active state |
+| `Seo` | `src/lib/components/Seo.svelte` | svelte-meta-tags wrapper; appends `— Yashi Days` to titles on all pages except `/` |
+| `Header` / `Footer` | `src/lib/components/` | mono nav from `$lib/config`, active link = accent text; wordmark with blinking cursor; `[rss]` link |
+| `Hero` | `src/lib/components/` | full-bleed hero scene under the home heading (hairline-framed) |
+| `PostCard` | `src/lib/components/` | hairline-ruled index row: date (accent) · reading time · `[tags]` · title · description |
+| `PostList` | `src/lib/components/` | single-column index with hairline dividers (no grid, no cards) |
+| `Pagination` | `src/lib/components/` | path-based: page 1 = `/`, page n = `/page/n`; flat bordered buttons; hidden when `pageCount <= 1` |
+| `TagChips` | `src/lib/components/` | bracketed `[tag]` mono text linking to `/tags/<tag>` |
+| `TableOfContents` | `src/lib/components/` | h2/h3, sticky in post aside, 1px accent rail for active item |
 | `ReadingProgress` | `src/lib/components/` | scroll bar, post pages only |
-| `PostCover` | `src/lib/components/` | enhanced-img `?enhanced` glob over `src/lib/assets/posts/`; renders nothing when no cover |
+| `PostCover` | `src/lib/components/` | resolves `cover` frontmatter to `static/img/<file>`; renders nothing when unset |
 | `Comments` | `src/lib/components/` | giscus; renders nothing until IDs are set in config |
 
 ## 6. Figures in posts
@@ -89,10 +118,11 @@ Raw HTML is allowed inside markdown bodies for data figures. Classes live in
 </figure>
 ```
 
-- `.fig` — base: rounded, bordered image, muted centered caption
+- `.fig` — base: hairline-bordered image, square corners, muted centered caption
 - `.fig--wide` — breaks 5rem out of the prose column on ≥768px
-- `.aes` — warm accent bar under the image
+- `.aes` — single accent rule under the image
 - `.fig--hero` — cover rendering (used by `PostCover`)
+- `.fig--bleed` — home hero (used by `Hero` with `.full-bleed`)
 
 ## 7. Code highlighting
 
@@ -125,8 +155,8 @@ pipeline.
 
 ```text
 src/
-├── app.css                    Tailwind v4 @theme + .prose + .tag-chip + Shiki CSS
-├── app.html                   shell, color-scheme meta
+├── app.css                    Tailwind v4 @theme + .prose + .full-bleed + Shiki CSS
+├── app.html                   shell, color-scheme + theme-color metas
 ├── lib/
 │   ├── config.ts              site/nav/POSTS_PER_PAGE/giscus — the only config surface
 │   ├── types.ts               PostMeta / TocItem / TagSummary (shared, server-safe to import)
@@ -140,14 +170,14 @@ src/
 ├── routes/
 │   ├── +layout.ts             prerender = true (whole site is static)
 │   ├── +layout.svelte         fonts, Header/Footer, ReadingProgress
-│   ├── +page.svelte           home = page 1
+│   ├── +page.svelte           home = page 1 (heading + full-bleed hero + index)
 │   ├── page/[n]/              pagination pages (n ≥ 2)
 │   ├── posts/[slug]/          post page: body via import.meta.glob, TOC aside, giscus
 │   ├── tags/, tags/[tag]/     tag index and per-tag listing
 │   ├── about/                 about page
 │   ├── rss.xml/+server.ts     prerendered RSS 2.0
 │   └── sitemap.xml/+server.ts prerendered sitemap (posts, tags, pages)
-└── lib/assets/posts/          cover images (avif/jpg/png/webp), referenced by `cover`
+└── static/img/                cover + hero SVG scenes (generated by scripts/gen_svg_art.py)
 ```
 
 ## 10. Rules

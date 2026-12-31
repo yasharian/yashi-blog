@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-labelledby="t">
+<title id="t">A single sharp peak against an orange dusk</title>
+<defs>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" stitchTiles="stitch" seed="13"/><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.5 0"/></filter>
+
+<linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#6e2700"/>
+  <stop offset="0.5" stop-color="#c74e00"/>
+  <stop offset="0.85" stop-color="#eb5d00"/>
+  <stop offset="1" stop-color="#f2aa60"/>
+</linearGradient>
+<radialGradient id="glow2" cx="0.82" cy="0.86" r="0.45">
+  <stop offset="0" stop-color="#ffd9a8" stop-opacity="0.9"/>
+  <stop offset="1" stop-color="#ffb15e" stop-opacity="0"/>
+</radialGradient>
+
+</defs>
+<rect width="1200" height="675" fill="url(#sky2)"/>
+<rect width="1200" height="675" fill="url(#glow2)"/>
+<circle cx="976" cy="580" r="38" fill="#ffdfb0"/>
+<path d="M 0 675 L 0 488.7 L 46.2 500.1 L 92.3 485.1 L 138.5 514.1 L 184.6 488.2 L 230.8 502.3 L 276.9 518.8 L 323.1 495.5 L 369.2 520.6 L 415.4 510.2 L 461.5 502.1 L 507.7 505.7 L 553.8 503.8 L 600.0 493.8 L 646.2 521.9 L 692.3 495.8 L 738.5 521.3 L 784.6 515.5 L 830.8 479.2 L 876.9 489.4 L 923.1 499.0 L 969.2 513.8 L 1015.4 485.8 L 1061.5 505.1 L 1107.7 494.2 L 1153.8 512.6 L 1200.0 518.8 L 1200 675 Z" fill="#a8551f" opacity="0.85"/>
+<path d="M 0 675 L 0 569.0 L 54.5 526.7 L 109.1 571.4 L 163.6 530.3 L 218.2 543.0 L 272.7 567.3 L 327.3 536.9 L 381.8 545.4 L 436.4 525.7 L 490.9 569.0 L 545.5 564.1 L 600.0 499.9 L 654.5 455.7 L 709.1 410.3 L 763.6 346.3 L 818.2 330.5 L 872.7 332.9 L 927.3 412.1 L 981.8 454.1 L 1036.4 500.2 L 1090.9 512.6 L 1145.5 545.5 L 1200.0 548.1 L 1200 675 Z" fill="#7c3d15"/>
+<path d="M 0 675 L 0 586.8 L 60.0 600.1 L 120.0 603.8 L 180.0 597.7 L 240.0 605.2 L 300.0 599.2 L 360.0 601.1 L 420.0 582.1 L 480.0 576.6 L 540.0 584.6 L 600.0 611.6 L 660.0 548.5 L 720.0 528.5 L 780.0 492.0 L 840.0 499.8 L 900.0 533.3 L 960.0 598.3 L 1020.0 621.1 L 1080.0 603.4 L 1140.0 582.1 L 1200.0 622.5 L 1200 675 Z" fill="#4a2610"/>
+<path d="M 0 675 L 0 660.2 L 75.0 668.2 L 150.0 629.6 L 225.0 628.2 L 300.0 671.7 L 375.0 642.0 L 450.0 636.7 L 525.0 649.9 L 600.0 652.3 L 675.0 660.5 L 750.0 654.8 L 825.0 652.0 L 900.0 661.3 L 975.0 639.5 L 1050.0 648.6 L 1125.0 667.2 L 1200.0 659.9 L 1200 675 Z" fill="#241408"/>
+
+<rect width="1200" height="675" filter="url(#grain)" opacity="0.55"/>
+</svg>

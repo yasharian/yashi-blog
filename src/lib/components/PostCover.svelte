@@ -1,32 +1,20 @@
-<script lang="ts" module>
-	/**
-	 * Covers are processed at build time by @sveltejs/enhanced-img
-	 * (avif/webp srcsets). Drop files into src/lib/assets/posts/ and reference
-	 * them via the `cover` frontmatter key. When no file matches, nothing renders.
-	 */
-	const covers = import.meta.glob<{ src: string; srcset: string }>(
-		'/src/lib/assets/posts/*.{avif,jpg,jpeg,png,webp}',
-		{ query: '?enhanced', import: 'default', eager: true }
-	);
-</script>
-
 <script lang="ts">
-	let { file, alt, title }: { file?: string; alt: string; title?: string } = $props();
+        import { u } from '$lib/utils/urls';
 
-	const cover = $derived(file ? covers[`/src/lib/assets/posts/${file}`] : undefined);
+        /**
+         * Covers live in static/img/ as flat, grainy SVG scenes
+         * (see scripts/gen_svg_art.py). Reference them via the `cover`
+         * frontmatter key, e.g. cover: "cover-days-stick.svg".
+         * When no file is set, nothing renders.
+         */
+        let { file, alt, title }: { file?: string; alt: string; title?: string } = $props();
 </script>
 
-{#if cover}
-	<figure class="fig fig--hero">
-		<img
-			src={cover.src}
-			srcset={cover.srcset}
-			sizes="(min-width: 768px) 768px, 100vw"
-			{alt}
-			decoding="async"
-		/>
-		{#if title}
-			<figcaption>{title}</figcaption>
-		{/if}
-	</figure>
+{#if file}
+        <figure class="fig fig--hero">
+                <img src={u(`/img/${file}`)} {alt} decoding="async" />
+                {#if title}
+                        <figcaption>{title}</figcaption>
+                {/if}
+        </figure>
 {/if}

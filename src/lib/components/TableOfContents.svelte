@@ -1,50 +1,52 @@
 <script lang="ts">
-	import type { TocItem } from '$lib/types';
+        import type { TocItem } from '$lib/types';
 
-	let { items }: { items: TocItem[] } = $props();
+        let { items }: { items: TocItem[] } = $props();
 
-	let activeId = $state('');
+        let activeId = $state('');
 
-	$effect(() => {
-		activeId = items[0]?.id ?? '';
-		if (!items.length || typeof document === 'undefined') return;
+        $effect(() => {
+                activeId = items[0]?.id ?? '';
+                if (!items.length || typeof document === 'undefined') return;
 
-		const observer = new IntersectionObserver(
-			(entries) => {
-				for (const entry of entries) {
-					if (entry.isIntersecting) activeId = entry.target.id;
-				}
-			},
-			// Consider a heading active while it sits in the top third of the viewport.
-			{ rootMargin: '-80px 0px -70% 0px' }
-		);
+                const observer = new IntersectionObserver(
+                        (entries) => {
+                                for (const entry of entries) {
+                                        if (entry.isIntersecting) activeId = entry.target.id;
+                                }
+                        },
+                        // Consider a heading active while it sits in the top third of the viewport.
+                        { rootMargin: '-80px 0px -70% 0px' }
+                );
 
-		for (const item of items) {
-			const el = document.getElementById(item.id);
-			if (el) observer.observe(el);
-		}
+                for (const item of items) {
+                        const el = document.getElementById(item.id);
+                        if (el) observer.observe(el);
+                }
 
-		return () => observer.disconnect();
-	});
+                return () => observer.disconnect();
+        });
 </script>
 
 {#if items.length}
-	<nav class="text-sm" aria-label="Table of contents">
-		<p class="mb-3 text-xs font-semibold tracking-wider text-muted uppercase">On this page</p>
-		<ul class="space-y-1.5" role="list">
-			{#each items as item (item.id)}
-				<li>
-					<a
-						href="#{item.id}"
-						class="block border-l-2 py-0.5 transition-colors {item.level === 3 ? 'pl-5' : 'pl-3'}
-							{activeId === item.id
-							? 'border-accent font-medium text-accent'
-							: 'border-transparent text-muted hover:text-ink'}"
-					>
-						{item.text}
-					</a>
-				</li>
-			{/each}
-		</ul>
-	</nav>
+        <nav class="text-sm" aria-label="Table of contents">
+                <p class="mb-3 text-xs tracking-wider text-muted uppercase">// on this page</p>
+                <ul class="space-y-1.5" role="list">
+                        {#each items as item (item.id)}
+                                <li>
+                                        <a
+                                                href="#{item.id}"
+                                                class="block border-l py-0.5 transition-colors duration-200 {item.level === 3
+                                                        ? 'pl-5'
+                                                        : 'pl-3'}
+                                                        {activeId === item.id
+                                                        ? 'border-accent text-accent'
+                                                        : 'border-line-soft text-muted hover:text-ink'}"
+                                        >
+                                                {item.text}
+                                        </a>
+                                </li>
+                        {/each}
+                </ul>
+        </nav>
 {/if}

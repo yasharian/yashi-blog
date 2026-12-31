@@ -7,47 +7,52 @@
      </figure>
 
    Raw HTML is allowed inside markdown bodies; these classes keep data
-   figures consistent with the design system. See docs/DESIGN_SYSTEM.md.
+   figures consistent with the design system. Hairline borders only —
+   square corners, no shadows. See docs/DESIGN_SYSTEM.md.
 --------------------------------------------------------------------------- */
 
 .fig {
-	margin: 2.5rem 0;
+        margin: 2.5rem 0;
 }
 
 .fig img {
-	display: block;
-	width: 100%;
-	border-radius: 0.75rem;
-	border: 1px solid var(--color-line);
+        display: block;
+        width: 100%;
+        border: 1px solid var(--color-line);
 }
 
 .fig figcaption {
-	margin-top: 0.75rem;
-	font-size: 0.8125rem;
-	line-height: 1.5;
-	color: var(--color-muted);
-	text-align: center;
+        margin-top: 0.75rem;
+        font-size: 0.75rem;
+        line-height: 1.5;
+        color: var(--color-muted);
+        text-align: center;
 }
 
 /* Break out of the prose column on desktop */
 .fig--wide {
-	width: calc(100% + 5rem);
-	margin-left: -2.5rem;
+        width: calc(100% + 5rem);
+        margin-left: -2.5rem;
 }
 
 @media (max-width: 767px) {
-	.fig--wide {
-		width: 100%;
-		margin-left: 0;
-	}
+        .fig--wide {
+                width: 100%;
+                margin-left: 0;
+        }
 }
 
-/* "Aesthetic" variant: warm accent frame under the image */
+/* "Aesthetic" variant: a single accent rule under the image */
 .aes img {
-	border-bottom: 3px solid var(--color-accent);
+        border-bottom: 2px solid var(--color-accent);
 }
 
 /* Hero cover at the top of a post (rendered by PostCover.svelte) */
 .fig--hero {
-	margin: 0 0 2.25rem;
+        margin: 0 0 2.25rem;
+}
+
+/* Home-page hero: full viewport width, framed by hairlines top and bottom */
+.fig--bleed {
+        margin: 0;
 }

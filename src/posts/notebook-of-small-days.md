@@ -3,6 +3,7 @@ title: "The notebook of small days"
 date: "2026-12-14"
 description: "Most of a life happens in unfilmable, ordinary evenings. A four-line nightly notebook — plus one tiny script — is how I stopped losing them."
 tags: ["journaling", "rituals"]
+cover: "cover-notebook.svg"
 ---
 
 The big days keep themselves: trips, moves, celebrations. What evaporates is the middle — the ordinary evening where nothing happened, which is to say, **most of your life**. This essay is about the tool that quietly changed my ratio of remembered-to-lived: a four-line nightly notebook, backed by a weekly shuffle I automated with a small script.

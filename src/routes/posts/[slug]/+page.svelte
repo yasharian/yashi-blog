@@ -43,21 +43,27 @@
 
 <article class="py-10 sm:py-14">
         <header class="mx-auto max-w-3xl">
-                <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted">
-                        <time datetime={post.date}>{formatDate(post.date)}</time>
+                <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-xs text-muted">
+                        <time datetime={post.date} class="text-accent"
+                            >{formatDate(post.date)}</time
+                        >
                         <span aria-hidden="true">·</span>
                         <span>{post.readingMinutes} min read</span>
+                        <span class="ml-auto">
+                                {post.toc.length}
+                                {post.toc.length === 1 ? 'section' : 'sections'}
+                        </span>
                 </div>
-                <h1 class="mt-3 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+                <h1 class="mt-3 text-2xl font-semibold leading-snug text-balance sm:text-3xl">
                         {post.title}
                 </h1>
-                <p class="mt-4 text-lg leading-relaxed text-muted">{post.description}</p>
+                <p class="mt-4 text-sm leading-relaxed text-muted">{post.description}</p>
                 <div class="mt-5">
                         <TagChips tags={post.tags} large />
                 </div>
         </header>
 
-        <div class="mx-auto mt-10 flex max-w-6xl gap-10">
+        <div class="mt-10 flex gap-10">
                 <div class="min-w-0 flex-1">
                         <div class="mx-auto max-w-3xl">
                                 <PostCover file={post.cover} alt={post.title} />
@@ -75,14 +81,29 @@
                                         >
                                                 {#if data.newer}
                                                         <a href={u(`/posts/${data.newer.slug}`)} class="group">
-                                                                <span class="block text-xs tracking-wider text-muted uppercase">Newer</span>
-                                                                <span class="text-accent group-hover:underline">← {data.newer.title}</span>
+                                                                <span
+                                                                        class="block text-xs text-muted"
+                                                                        >// newer</span
+                                                                >
+                                                                <span
+                                                                        class="text-accent transition-colors duration-200 group-hover:text-accent-strong"
+                                                                        >← {data.newer.title}</span
+                                                                >
                                                         </a>
                                                 {/if}
                                                 {#if data.older}
-                                                        <a href={u(`/posts/${data.older.slug}`)} class="group sm:text-right">
-                                                                <span class="block text-xs tracking-wider text-muted uppercase">Older</span>
-                                                                <span class="text-accent group-hover:underline">{data.older.title} →</span>
+                                                        <a
+                                                                href={u(`/posts/${data.older.slug}`)}
+                                                                class="group sm:text-right"
+                                                        >
+                                                                <span
+                                                                        class="block text-xs text-muted"
+                                                                        >// older</span
+                                                                >
+                                                                <span
+                                                                        class="text-accent transition-colors duration-200 group-hover:text-accent-strong"
+                                                                        >{data.older.title} →</span
+                                                                >
                                                         </a>
                                                 {/if}
                                         </nav>

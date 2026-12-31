@@ -1,12 +1,13 @@
 <script lang="ts">
-	import type { PostMeta } from '$lib/types';
-	import PostCard from './PostCard.svelte';
+        import type { PostMeta } from '$lib/types';
+        import PostCard from './PostCard.svelte';
 
-	let { posts }: { posts: PostMeta[] } = $props();
+        let { posts }: { posts: PostMeta[] } = $props();
 </script>
 
-<div class="grid gap-4 sm:grid-cols-2">
-	{#each posts as post (post.slug)}
-		<PostCard {post} />
-	{/each}
+<!-- Single-column research index: entries separated by hairline rules. -->
+<div class="border-t border-line">
+        {#each posts as post (post.slug)}
+                <PostCard {post} />
+        {/each}
 </div>

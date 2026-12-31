@@ -1,17 +1,24 @@
-# Yashi Block
+# Yashi Days
 
 A personal blog about **how we can make a good memory** — SvelteKit (Svelte 5) + Tailwind CSS
 v4 + mdsvex, fully prerendered to static HTML and deployed free on GitHub Pages.
+
+The visual language is neo-brutalist and terminal-inspired, in the spirit of the
+Letta research index: mono-first typography (Fira Code), a single "radioactive"
+orange accent (`#EB5D00`), hairline structure (1px borders only, no shadows),
+cardless list layouts, a full-bleed hero scene, and a few memorable motions
+(blinking cursor, 200ms color transitions).
 
 ```text
 src/posts/*.md  →  mdsvex + Shiki (build time)  →  build/posts/<slug>/index.html
 ```
 
 - Markdown posts with frontmatter (`title`, `date`, `description`, `tags`, optional `cover`)
-- Home with pagination (6 per page), post pages with sticky TOC + reading progress
+- Home with pagination (6 per page), full-bleed hero, post pages with sticky TOC + reading progress
 - Tag index + per-tag pages, About, 404, RSS (`/rss.xml`), sitemap (`/sitemap.xml`)
 - SEO via svelte-meta-tags on every page; giscus comments (fill in your IDs)
-- Cover images processed by `@sveltejs/enhanced-img` (avif/webp srcsets, build time)
+- Cover/hero artwork as hand-generated grainy SVG scenes in `static/img/`
+  (regenerate with `python3 ../scripts/gen_svg_art.py`)
 - No server, no database, no API keys. Client JS ≈ 33 kB max chunk.
 
 ## Quick start
@@ -33,7 +40,7 @@ title: "My post"
 date: "2027-01-02"
 description: "One-line summary for cards, SEO and RSS."
 tags: ["learning", "memory"]
-cover: "my-cover.png"      # optional — file in src/lib/assets/posts/
+cover: "cover-days-stick.svg"  # optional — file in static/img/
 ---
 
 Body markdown. GFM tables work; footnotes (`[^1]`) become the NOTES section;
@@ -69,4 +76,6 @@ styles live in `src/app.css` (Tailwind v4 `@theme` + custom layers) and
 
 ## Fonts
 
-Inter (sans) + Fira Code (mono), self-hosted via Fontsource — no external font requests.
+Fira Code (mono-first — it carries headings, body, nav, everything), self-hosted via
+Fontsource — no external font requests. Light/dark theming follows `prefers-color-scheme`;
+dark mode is a `#202020` canvas with hairline rings instead of shadows.

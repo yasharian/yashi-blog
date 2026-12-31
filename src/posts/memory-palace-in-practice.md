@@ -3,6 +3,7 @@ title: "A memory palace you can actually build (in one afternoon)"
 date: "2026-12-21"
 description: "The memory palace sounds like a stunt from a documentary, but the small version — one apartment, ten stops — takes an afternoon and carries real weight. A honest walkthrough."
 tags: ["techniques", "practice"]
+cover: "cover-memory-palace.svg"
 ---
 
 The memory palace (or *method of loci*) has a marketing problem: it is usually demonstrated by a person in a championship memorizing 200 random digits, which teaches you exactly nothing about your Tuesday. The version that actually helps is smaller and more boring — and it works.

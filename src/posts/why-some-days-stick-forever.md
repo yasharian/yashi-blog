@@ -3,6 +3,7 @@ title: "Why some days stick forever (and how to plan more of them)"
 date: "2026-12-28"
 description: "Memorable days are not the loudest ones — they are the ones with a peak and a good ending. Here is the mechanics behind it, and a small evening practice that exploits it."
 tags: ["psychology", "attention"]
+cover: "cover-days-stick.svg"
 ---
 
 You can probably walk yourself back into a day from years ago: the table, the light, one sentence somebody said. Meanwhile whole weeks of last month have already merged into a beige paste. The interesting question is not *why do we forget* — forgetting is the default — but **why do a few days resist the paste?**

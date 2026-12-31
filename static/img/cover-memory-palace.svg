@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-labelledby="t">
+<title id="t">A colonnade of arches receding toward a glowing doorway</title>
+<defs>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" stitchTiles="stitch" seed="41"/><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.5 0"/></filter>
+
+<linearGradient id="sky4" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#2e1506"/>
+  <stop offset="0.6" stop-color="#8a3200"/>
+  <stop offset="0.82" stop-color="#eb5d00"/>
+  <stop offset="1" stop-color="#f2aa60"/>
+</linearGradient>
+<radialGradient id="door" cx="0.5" cy="0.62" r="0.22">
+  <stop offset="0" stop-color="#ffe3b8"/>
+  <stop offset="0.4" stop-color="#ffab52" stop-opacity="0.7"/>
+  <stop offset="1" stop-color="#ffab52" stop-opacity="0"/>
+</radialGradient>
+
+</defs>
+<rect width="1200" height="675" fill="url(#sky4)"/>
+<rect width="1200" height="675" fill="url(#door)"/>
+<path d="M -90 640 L -90 330 A 150 150 0 0 1 210 330 L 210 640 Z" fill="#1c0e05" opacity="1.0"/>
+<path d="M 990 640 L 990 330 A 150 150 0 0 1 1290 330 L 1290 640 Z" fill="#1c0e05" opacity="1.0"/>
+<path d="M 227 618 L 227 450 A 81 81 0 0 1 389 450 L 389 618 Z" fill="#1c0e05" opacity="1.0"/>
+<path d="M 811 618 L 811 450 A 81 81 0 0 1 973 450 L 973 618 Z" fill="#1c0e05" opacity="1.0"/>
+<path d="M 344 610 L 344 495 A 56 56 0 0 1 456 495 L 456 610 Z" fill="#33190a" opacity="0.9"/>
+<path d="M 744 610 L 744 495 A 56 56 0 0 1 856 495 L 856 610 Z" fill="#33190a" opacity="0.9"/>
+<path d="M 406 606 L 406 518 A 42 42 0 0 1 490 518 L 490 606 Z" fill="#33190a" opacity="0.9"/>
+<path d="M 710 606 L 710 518 A 42 42 0 0 1 794 518 L 794 606 Z" fill="#33190a" opacity="0.9"/>
+<path d="M 443 603 L 443 532 A 34 34 0 0 1 511 532 L 511 603 Z" fill="#4f2a10" opacity="0.8"/>
+<path d="M 689 603 L 689 532 A 34 34 0 0 1 757 532 L 757 603 Z" fill="#4f2a10" opacity="0.8"/>
+<path d="M 469 601 L 469 542 A 29 29 0 0 1 526 542 L 526 601 Z" fill="#4f2a10" opacity="0.8"/>
+<path d="M 674 601 L 674 542 A 29 29 0 0 1 731 542 L 731 601 Z" fill="#4f2a10" opacity="0.8"/>
+<path d="M 487 600 L 487 549 A 25 25 0 0 1 536 549 L 536 600 Z" fill="#4f2a10" opacity="0.8"/>
+<path d="M 664 600 L 664 549 A 25 25 0 0 1 713 549 L 713 600 Z" fill="#4f2a10" opacity="0.8"/>
+<path d="M 540 640 L 540 380 A 60 60 0 0 1 660 380 L 660 640 Z" fill="#ffe3b8"/>
+
+<rect x="0" y="640" width="1200" height="35" fill="#170b04"/>
+<rect width="1200" height="675" filter="url(#grain)" opacity="0.55"/>
+</svg>
