@@ -7,7 +7,7 @@
          * Imagery must do narrative work; this one frames the blog's theme
          * (scenes that stick) before a single entry is listed.
          */
-        let { src = '/img/hero-days.svg' }: { src?: string } = $props();
+        let { src = '/img/hero-days.png' }: { src?: string } = $props();
 </script>
 
 <figure class="full-bleed fig fig--bleed border-y border-line">

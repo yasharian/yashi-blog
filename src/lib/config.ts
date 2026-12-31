@@ -45,9 +45,8 @@ export const giscus = {
  * Footer artwork — a 16:9 scene shown as a full-bleed band at the top of the
  * footer. The scene is composed with its subject at the bottom, so the band
  * renders it `object-bottom` to keep that subject on the band's lower edge.
- * This SVG is a placeholder; replace it with the generated PNG when ready.
  */
-export const footerArt = '/img/footer-scene.svg';
+export const footerArt = '/img/footer-scene.png';
 
 /**
  * Footer contact/social links, rendered in this order. Any entry with an empty
