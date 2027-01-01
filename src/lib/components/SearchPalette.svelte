@@ -121,7 +121,7 @@
                         role="dialog"
                         aria-modal="true"
                         aria-label="Search essays"
-                        class="palette-pop absolute inset-x-4 top-[12vh] mx-auto max-w-xl overflow-hidden
+                        class="corners corners--flush corners--r8 palette-pop absolute inset-x-4 top-[12vh] mx-auto max-w-xl overflow-hidden
                                 rounded-lg border border-line bg-bg shadow-overlay"
                 >
                         <div class="flex h-12 items-center gap-2.5 border-b border-line-subtle px-4">

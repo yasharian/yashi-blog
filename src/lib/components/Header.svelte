@@ -22,7 +22,7 @@
                 <button
                         type="button"
                         onclick={() => (ui.drawerOpen = true)}
-                        class="inline-flex h-7 w-7 items-center justify-center rounded-md border border-line text-muted transition-colors duration-200 hover:border-accent hover:text-accent lg:hidden"
+                        class="corners corners--hover corners--r6 inline-flex h-7 w-7 items-center justify-center rounded-md border border-line text-muted transition-colors duration-200 hover:border-accent hover:text-accent lg:hidden"
                         aria-label="Open menu"
                         title="Open menu"
                 >
@@ -51,7 +51,7 @@
                         <button
                                 type="button"
                                 onclick={() => (ui.searchOpen = true)}
-                                class="hidden h-8 items-center gap-2 rounded-md border border-line px-2.5 text-xs text-muted transition-colors duration-200 hover:border-accent hover:text-accent sm:flex"
+                                class="corners corners--hover corners--r6 hidden h-8 items-center gap-2 rounded-md border border-line px-2.5 text-xs text-muted transition-colors duration-200 hover:border-accent hover:text-accent sm:flex"
                                 aria-label="Search (Ctrl+K)"
                                 title="Search (Ctrl+K)"
                         >
@@ -73,7 +73,7 @@
                         <button
                                 type="button"
                                 onclick={() => (ui.searchOpen = true)}
-                                class="inline-flex h-7 w-7 items-center justify-center rounded-md border border-line text-muted transition-colors duration-200 hover:border-accent hover:text-accent sm:hidden"
+                                class="corners corners--hover corners--r6 inline-flex h-7 w-7 items-center justify-center rounded-md border border-line text-muted transition-colors duration-200 hover:border-accent hover:text-accent sm:hidden"
                                 aria-label="Search"
                                 title="Search"
                         >

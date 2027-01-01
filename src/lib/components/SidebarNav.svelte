@@ -42,7 +42,7 @@
         ];
 </script>
 
-<nav class="flex flex-col gap-6 text-sm" aria-label="Docs navigation">
+<nav class="sidebar-nav flex flex-col gap-6 text-sm" aria-label="Docs navigation">
         <!-- guide -->
         <div>
                 <p class="px-2.5 text-xs tracking-wider text-muted uppercase">// guide</p>

@@ -18,7 +18,7 @@
                 {#if page > 1}
                         <a
                                 href={link(page - 1)}
-                                class="rounded-md border border-line px-3 py-1.5 transition-colors duration-200 hover:border-accent hover:text-accent"
+                                class="corners corners--hover corners--r6 rounded-md border border-line px-3 py-1.5 transition-colors duration-200 hover:border-accent hover:text-accent"
                         >
                                 ← prev
                         </a>
@@ -27,13 +27,13 @@
                 {#each pages as n (n)}
                         {#if n === page}
                                 <span
-                                        class="rounded-md border border-accent bg-accent px-3 py-1.5 font-medium text-accent-ink"
+                                        class="corners corners--r6 corners--ink rounded-md border border-accent bg-accent px-3 py-1.5 font-medium text-accent-ink"
                                         aria-current="page">{n}</span
                                 >
                         {:else}
                                 <a
                                         href={link(n)}
-                                        class="rounded-md border border-line px-3 py-1.5 transition-colors duration-200 hover:border-accent hover:text-accent"
+                                        class="corners corners--hover corners--r6 rounded-md border border-line px-3 py-1.5 transition-colors duration-200 hover:border-accent hover:text-accent"
                                 >
                                         {n}
                                 </a>
@@ -43,7 +43,7 @@
                 {#if page < pageCount}
                         <a
                                 href={link(page + 1)}
-                                class="rounded-md border border-line px-3 py-1.5 transition-colors duration-200 hover:border-accent hover:text-accent"
+                                class="corners corners--hover corners--r6 rounded-md border border-line px-3 py-1.5 transition-colors duration-200 hover:border-accent hover:text-accent"
                         >
                                 next →
                         </a>

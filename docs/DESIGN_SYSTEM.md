@@ -445,6 +445,35 @@ MUST NOT widen the shell beyond `max-w-6xl` or let prose run wider than
   flat controls; hover shifts border/text to accent over 200ms. The 404 CTA
   uses `border-accent text-accent` and on hover fills `bg-accent` with
   `text-accent-ink`.
+- **Corner brackets (Langfuse signature):** boxed elements may cap their four
+  border corners with small L-shaped brackets in the accent color. One
+  `::before` overlay is cut by four SVG masks (1px-thick arms, inner curve
+  matching the box radius), inset `-1px` so the brackets sit exactly on the
+  border corners. Classes in `app.css`:
+  - `.corners` — always visible;
+  - `.corners--hover` — brackets fade in on hover/focus (opacity, 200ms);
+  - `.corners--flush` — brackets inside the border, required when the box has
+    `overflow-hidden` (hero figure, search palette) which would clip an
+    overhanging overlay;
+  - `.corners--r6` / `.corners--r8` — bracket geometry for `rounded-md` /
+    `rounded-lg` boxes (default geometry matches a 2px radius);
+  - `.corners--ink` — ink-colored brackets on accent-filled elements
+    (current-page pagination chip).
+  Applied to: header icon buttons and the search trigger, theme toggle,
+  pagination links (hover) and the current-page chip (always, ink), the 404
+  CTA (hover), the hero figure and search palette (always, flush), and prose
+  callout blockquotes (always, via `.prose blockquote`). Buttons keep their
+  border-color hover; brackets are an additional layer, never a replacement.
+- **Registration ticks:** the active docs-nav row (`.sidebar-nav
+  a[aria-current='page']`) carries 3px accent squares at its top corners
+  (`::before`/`::after`, `top: 4px`), echoing Langfuse's bg-left/right-corner
+  marks. Ticks are reserved for that state — do not scatter them elsewhere.
+- **Hover stripes:** essay rows (`.post-entry`) fade in a faint 315° diagonal
+  stripe field beneath the row on hover/focus (`::after` at `z-index: -1`,
+  `isolation: isolate`, opacity 200ms; stripe line = `color-mix(in oklab,
+  var(--color-line) 25%, var(--color-bg))`, 2px base / 2px line period).
+  Stripes paint *under* text and thumbnails; the accent rail, title ink and
+  underline still apply on top. No other surface may use the stripe pattern.
 - **Post index rows:** `article.post-entry border-b border-line py-6 sm:py-7`
   inside a `border-t border-line` list. If frontmatter has a poster, a compact
   left-side 16:9 thumbnail (`.post-thumb`, `w-24 sm:w-40 lg:w-48`, 1px
@@ -455,9 +484,10 @@ MUST NOT widen the shell beyond `max-w-6xl` or let prose run wider than
   set, no thumbnail renders and the content uses the full row width. On fine
   pointer hover or keyboard focus on the title link
   (`:has(.post-entry-title:focus-visible)`), the title turns accent with a 1px
-  accent underline, a 1px accent rail fades in at the left gutter, and the
-  thumbnail border shifts to accent — opacity/color only, 200ms ease. No row
-  lift, shadow, background fill, or translate.
+  accent underline, a 1px accent rail fades in at the left gutter, the
+  thumbnail border shifts to accent, and the diagonal stripe field fades in
+  beneath the row — opacity/color only, 200ms ease. No row lift, shadow, or
+  translate.
 - **Tag directory grid:** `ul` has `border-t border-l border-line`, `li` has
   `border-r border-b border-line` (so shared internal lines stay 1px), row
   links have `px-4 py-4` and `hover:bg-surface` (fill only, no border change).

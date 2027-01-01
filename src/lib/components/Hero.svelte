@@ -10,7 +10,7 @@
         let { src = '/img/hero-days.png' }: { src?: string } = $props();
 </script>
 
-<figure class="hero-reveal overflow-hidden rounded-md border border-line">
+<figure class="corners corners--flush corners--r6 hero-reveal overflow-hidden rounded-md border border-line">
         <img
                 src={assetUrl(src)}
                 alt="Flat, grainy scene of a low sun sinking behind layered rocky ridges under an orange evening sky"
