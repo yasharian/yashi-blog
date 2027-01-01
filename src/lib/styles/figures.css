@@ -62,6 +62,38 @@
         background-color: var(--color-surface-2);
 }
 
+/* Essay list thumbnail: optional left-side 16:9 poster on PostCard.
+   Same flat hairline treatment as the post poster, smaller. */
+.post-thumb {
+        margin-top: 0.15rem;
+}
+
+.post-thumb img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+        border: 1px solid var(--color-line);
+        background-color: var(--color-surface-2);
+        transition: border-color 200ms ease;
+}
+
+@media (hover: hover) {
+        .post-entry:hover .post-thumb img {
+                border-color: var(--color-accent);
+        }
+}
+
+.post-entry:has(.post-entry-title:focus-visible) .post-thumb img {
+        border-color: var(--color-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+        .post-thumb img {
+                transition: none;
+        }
+}
+
 /* Home-page hero: full viewport width, framed by hairlines top and bottom */
 .fig--bleed {
         margin: 0;

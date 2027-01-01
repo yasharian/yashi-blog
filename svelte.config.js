@@ -121,34 +121,66 @@ const LANG_ALIASES = {
         yml: 'yaml',
         md: 'markdown',
         text: 'text',
-        txt: 'text'
+        txt: 'text',
+        plaintext: 'text',
+        plain: 'text'
 };
 
 const highlighterPromise = createHighlighter({ themes: SHIKI_THEMES, langs: SHIKI_LANGS });
 
 async function highlightCode(code, lang = 'text') {
         const highlighter = await highlighterPromise;
-        const resolved = LANG_ALIASES[lang] ?? lang;
+        const requested = String(lang || 'text')
+                .trim()
+                .toLowerCase();
+        const normalized = requested || 'text';
+        const resolved = LANG_ALIASES[normalized] ?? normalized;
+        let html;
+        let label = resolved;
         try {
-                // escapeSvelte keeps braces/backticks in the highlighted HTML from being
-                // parsed as Svelte template expressions inside mdsvex components.
-                return escapeSvelte(
-                        highlighter.codeToHtml(code, {
-                                lang: resolved,
-                                themes: { light: 'github-light', dark: 'github-dark' },
-                                defaultColor: false
-                        })
-                );
+                html = highlighter.codeToHtml(code, {
+                        lang: resolved,
+                        themes: { light: 'github-light', dark: 'github-dark' },
+                        defaultColor: false
+                });
         } catch {
                 // Unknown language: fall back to plain text instead of failing the build.
-                return escapeSvelte(
-                        highlighter.codeToHtml(code, {
-                                lang: 'text',
-                                themes: { light: 'github-light', dark: 'github-dark' },
-                                defaultColor: false
-                        })
-                );
+                label = 'text';
+                html = highlighter.codeToHtml(code, {
+                        lang: 'text',
+                        themes: { light: 'github-light', dark: 'github-dark' },
+                        defaultColor: false
+                });
         }
+        const safeLabel = String(label).replace(/[^a-z0-9+#-]/gi, '') || 'text';
+        // escapeSvelte keeps braces/backticks in the highlighted HTML from being
+        // parsed as Svelte template expressions inside mdsvex components.
+        return `<figure class="code-block"><figcaption class="code-lang">// ${safeLabel}</figcaption>${escapeSvelte(html)}</figure>`;
+}
+
+/** Wrap GFM tables in a keyboard-focusable horizontal scroll container (.table-scroll). */
+function rehypeTableWrap() {
+        const walk = (node) => {
+                if (!node.children) return;
+                node.children = node.children.map((child) => {
+                        if (child.type === 'element' && child.tagName === 'table') {
+                                return {
+                                        type: 'element',
+                                        tagName: 'div',
+                                        properties: {
+                                                className: ['table-scroll'],
+                                                tabIndex: 0,
+                                                role: 'region',
+                                                ariaLabel: 'Scrollable table'
+                                        },
+                                        children: [child]
+                                };
+                        }
+                        walk(child);
+                        return child;
+                });
+        };
+        return (tree) => walk(tree);
 }
 
 /** @type {import('@sveltejs/kit').Config} */
@@ -157,7 +189,7 @@ const config = {
                 footnotePreprocess,
                 mdsvex({
                         extensions: ['.svx', '.md'],
-                        rehypePlugins: [rehypeSlug],
+                        rehypePlugins: [rehypeSlug, rehypeTableWrap],
                         highlight: { highlighter: highlightCode }
                 })
         ],

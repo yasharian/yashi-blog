@@ -210,32 +210,75 @@ painted flat via `.logo-fill` (`fill: var(--logo-fill, currentColor)`,
 | Eyebrow | `text-xs text-accent` | Always starts with `// `: `// a blog about good memories`, `// index`, `// tag`, `// archive`, `// about`, `// on this page`, `// newer`, `// older`. |
 | Lead / description | `text-sm leading-relaxed text-muted`, `max-w-2xl` | Home description, post description, page intros. |
 | Meta | `text-xs text-muted` | Dates/reading time row; dates are `text-accent`; separators are `·` (`aria-hidden`); tags are `text-xs` and bracketed `[tag]`. Counts and labels on the right use `ml-auto`. |
-| Section h2 (cards/nav) | `text-base sm:text-lg leading-snug` | Post list title; hover turns accent via group-hover. |
+| Section h2 (cards/nav) | `text-base sm:text-lg leading-snug` | Post list title; hover/focus turns accent with a 1px accent underline. |
 | Footer column heading | `text-xs tracking-wider text-muted uppercase` | `page`, `links`, `projects`. |
 | 404 number | `text-6xl font-semibold tracking-tight text-accent` | |
 | 404 h1 | `text-xl sm:text-2xl font-semibold leading-snug text-balance` | |
 
 ### 3.2 Prose (`.prose`, in `src/app.css`)
 
-- Base: `0.9375rem` / `1.8`, `text-text`; vertical rhythm `> * + *` = `1.25em`.
+- Base: `0.9375rem` / `1.8`, `text-text`, `overflow-wrap: break-word`;
+  vertical rhythm `> * + *` = `1.25em`, first child margin-top reset to 0.
 - Rendered inside `max-w-3xl` on post and about pages.
 - **h2** (`1.3em`, `margin-top: 2.2em`, `padding-bottom: 0.3em`, bottom
   `1px solid line-subtle`) gets an accent `# ` prompt via `::before`.
-- **h3** (`1.1em`, `margin-top: 1.9em`) gets an accent `## ` prompt via
-  `::before`.
-- Both have `scroll-margin-top: 5.5rem` so anchors clear the sticky header.
-  MUST NOT write the `#`/`##` prompts into markdown headings — CSS owns them.
-- Links: accent, underline with 40% accent underline color, `text-underline-offset: 3px`, hover `accent-hover` + solid underline, 200ms color transition.
-- Lists: `ul` square markers, `ol` decimal, markers accent, `padding-left: 1.4em`, `li + li` 0.4em.
-- Blockquote: `1px solid line` left rule, `1.2em` left padding, muted text.
-- `hr`: 1px `line-subtle`, `2.6em` vertical margin.
-- Inline `code`: `surface-2` fill, 1px `line-subtle` border, `4px` radius, `0.85em`.
-- Fenced code (`pre`): `surface-2`, 1px `line-subtle`, `6px` radius, `1rem 1.15rem` padding, `0.8125rem/1.65`, horizontal scroll. Shiki dual themes (`github-light` / `github-dark`, `defaultColor: false`) emit `--shiki-light` / `--shiki-dark`; CSS switches by `data-theme` / OS preference. `.shiki` background is forced to `surface-2`. Unknown languages fall back to plain text.
-- Tables: full width, `0.875em`, `line` header bottom rule, `line-subtle` row rules, last row no rule.
-- Footnotes: `.footnotes` gets a top `line-subtle` rule, muted `0.85em`, and a
-  `# notes` label via `::before`; references are superscript accent links.
-- Images inside markdown without a figure wrapper get a 1px `line` border;
-  prefer `.fig` wrappers (§7.4).
+- **h3** (`1.1em`, `margin-top: 1.9em`, `## ` prompt) and **h4**
+  (`1em`, `margin-top: 1.7em`, `### ` prompt) follow the same pattern.
+- Prompts are absolutely positioned with `white-space: pre` and
+  `user-select: none`; headings reserve matching `padding-left` (`2ch`,
+  `3ch`, `4ch`) so wrapped lines hang-align under the heading text instead of
+  sliding beneath the prompt. Headings use `line-height: 1.4`,
+  `text-wrap: balance`, and `scroll-margin-top: 5.5rem` so anchors clear the
+  sticky header. MUST NOT write the `#`/`##`/`###` prompts into markdown
+  headings — CSS owns them.
+- Links: accent, 1px underline with 40% accent underline color,
+  `text-underline-offset: 3px`, hover `accent-hover` + solid underline, 200ms
+  color transition (disabled under reduced motion).
+- Lists: `ul` square markers, `ol` decimal, markers accent, `padding-left:
+  1.4em`, `li + li` 0.4em; loose list blocks (`li > * + *`) 0.6em; nested
+  lists 0.4em top margin.
+- Blockquote: `1px solid line` left rule, `1.2em` left padding, muted text,
+  zero inline/bottom margin (rhythm comes from `> * + *`), child spacing
+  0.75em.
+- `hr`: `height: 0`, 1px `line-subtle` top border, `2.6em` vertical margin.
+- Inline `code`: `surface-2` fill, 1px `line-subtle` border, `4px` radius,
+  `0.85em`, `overflow-wrap: anywhere` + `box-decoration-break: clone` so long
+  inline paths wrap cleanly.
+- Fenced code: the build wraps every highlighted block in a
+  `figure.code-block` with an accent `// <language>` `figcaption` eyebrow.
+  `pre` uses `surface-2` fill, 1px `line-subtle` border, `6px` radius,
+  `1rem 1.15rem` padding, `0.8125rem/1.65`, `tab-size: 2`, horizontal scroll
+  with a thin token scrollbar (`scrollbar-color: line transparent`), and
+  `overflow-y: hidden`; `pre code` is block-level and never wraps. Shiki dual
+  themes (`github-light` / `github-dark`, `defaultColor: false`) emit
+  `--shiki-light` / `--shiki-dark` with `--color-text` fallback; CSS switches
+  by `data-theme` / OS preference. `.shiki` background is forced to
+  `surface-2`. Language aliases (`ts`, `js`, `sh`, `text`, `plaintext`, …) are
+  normalized; unknown languages fall back to plain text `// text`.
+- Tables: the build wraps every GFM table in a
+  `.table-scroll` region (`role="region"`, `aria-label="Scrollable table"`,
+  `tabindex="0"`) so wide tables scroll horizontally inside the prose column
+  on mobile without clipping. Cards/outer boxes are forbidden: hairline row
+  rules only — `line` bottom rule under `th`, `line-subtle` rules between body
+  rows, no rule after the last row, row hover fills `surface`. `0.875em`,
+  `vertical-align: top`, `0.55em 0.8em` cell padding with the first column's
+  left padding and last column's right padding zeroed so content aligns flush
+  with the prose column edges. GFM `center` / `right` alignment attributes are
+  honored. Header cells MUST NOT be forced `nowrap` (narrow two-column tables
+  should wrap naturally; wide ones scroll).
+- Footnotes: `.footnotes` gets a top `line-subtle` rule, muted `0.85em/1.7`,
+  a `# notes` label via `::before`, list padding `1.4em`, and `scroll-margin-
+  top: 5.5rem` on items/superscript anchors; references are superscript accent
+  links (`0.75em`, `line-height: 0`), and backrefs are muted links that turn
+  accent on hover.
+- Task lists / strikethrough: `.contains-task-list` drops its marker
+  (`padding-left: 1.4em` when nested); checkboxes are `0.9em`, accent-filled,
+  and baseline-aligned. `del` is muted with a 1px strike.
+- Images inside markdown **without a figure wrapper** (`.prose img:not(.fig img)`)
+  are block-level, responsive (`max-width: 100%; height: auto`), and get a 1px
+  `line` border; the selector is scoped so `.fig` rules from `figures.css`
+  (including the `.aes` accent underline) are never overridden. Prefer `.fig`
+  wrappers (§7.4).
 
 ---
 
@@ -347,9 +390,19 @@ MUST NOT widen the page frame beyond `max-w-4xl` or let prose run wider than
   flat controls; hover shifts border/text to accent over 200ms. The 404 CTA
   uses `border-accent text-accent` and on hover fills `bg-accent` with
   `text-accent-ink`.
-- **Post index rows:** `article.group border-b border-line py-6 sm:py-7`
-  inside a `border-t border-line` list. Group hover changes the title to
-  accent only. No row lift, shadow, background fill, or translate.
+- **Post index rows:** `article.post-entry border-b border-line py-6 sm:py-7`
+  inside a `border-t border-line` list. If frontmatter has a poster, a compact
+  left-side 16:9 thumbnail (`.post-thumb`, `w-24 sm:w-40 lg:w-48`, 1px
+  `border-line`, `aspect-ratio: 16/9`, `object-fit: cover`, `surface-2`
+  placeholder, LQIP preview, `loading="lazy"`, `alt=""`, duplicate link
+  marked `aria-hidden`/`tabindex="-1"`) sits before the flex-1 content column
+  holding the meta row, title, description, and mobile tags; when no poster is
+  set, no thumbnail renders and the content uses the full row width. On fine
+  pointer hover or keyboard focus on the title link
+  (`:has(.post-entry-title:focus-visible)`), the title turns accent with a 1px
+  accent underline, a 1px accent rail fades in at the left gutter, and the
+  thumbnail border shifts to accent — opacity/color only, 200ms ease. No row
+  lift, shadow, background fill, or translate.
 - **Tag directory grid:** `ul` has `border-t border-l border-line`, `li` has
   `border-r border-b border-line` (so shared internal lines stay 1px), row
   links have `px-4 py-4` and `hover:bg-surface` (fill only, no border change).
@@ -379,6 +432,7 @@ and helpers live in `src/app.css`; there is no animation library.
 | `.cursor-blink` | header wordmark `_` | `cursor-blink` 1.1s `step-end` infinite (opacity 1 → 0 → 1) |
 | Header dock | home header reveal | `transition-all duration-200` slide/opacity |
 | Hover colors | links, nav, tags, rows, controls | `transition-colors duration-200` |
+| Post entry hover/focus | `PostCard` essay rows | 1px accent rail `.post-entry::before` opacity 200ms ease; title `.post-entry-title` color + underline `text-decoration-color` 200ms ease; `.post-thumb img` border-color 200ms ease. Pointer hover gated `@media (hover: hover)`; focus via `:has(.post-entry-title:focus-visible)` |
 | Reading progress | top bar | `transition-[width] duration-150 ease-out` |
 | Prose links | `.prose a` | `transition: color 200ms ease` |
 
@@ -399,8 +453,9 @@ Every animation/transition helper MUST have a
 `@media (prefers-reduced-motion: reduce)` escape that disables it:
 `.reveal`, `.reveal--late`, `.stagger > *`, `.hero-reveal`, `.hero-reveal img`
 transition, `.hero-reveal:hover img` transform, `.logo-masthead .logo-fill`,
-and `.cursor-blink` are all disabled today. Any new motion MUST be added to
-that block (or ship its own reduced-motion rule).
+`.cursor-blink`, `.post-entry::before`, `.post-entry-title`, `.post-thumb img`,
+and `.prose a` are all disabled today. Any new motion MUST be added to that
+block (or ship its own reduced-motion rule).
 
 ---
 
@@ -450,6 +505,12 @@ that block (or ship its own reduced-motion rule).
   `.aes`, or `.fig--bleed`; MUST NOT be placed inside the `.prose` body. It is
   masthead imagery, not content. Inline prose figures MUST NOT use
   `.post-poster`.
+- **Essay list thumbnail:** the same optional poster is reused at the left of
+  its `PostCard` as `.post-thumb` (see §5) — 16:9, 1px `border-line`, square
+  corners, no shadow, `loading="lazy"`, LQIP preview via `lqipStyle()`. The
+  post page still renders the full `.post-poster` above the title when set. If
+  no poster is set, the thumbnail is omitted entirely (content spans full
+  width); do NOT render a placeholder image or icon.
 - When no poster is set, nothing renders (no placeholder box).
 
 ### 7.4 Inline prose figures (`src/lib/styles/figures.css`)
@@ -492,11 +553,11 @@ Raw HTML inside markdown is allowed for figures:
 | `ThemeToggle` | `src/lib/components/ThemeToggle.svelte` | 28px square bordered control; toggles `data-theme`, persists `localStorage.theme`, syncs OS + storage events; aria-label and title describe the action. |
 | `Hero` | `src/lib/components/Hero.svelte` | Full-bleed framed scene below the home heading; defaults to `/img/hero-days.png`; eager + high priority; `.hero-reveal`. |
 | `PostList` | `src/lib/components/PostList.svelte` | Single-column index: `stagger border-t border-line` wrapping `PostCard`s. No grid, no cards, no variants. |
-| `PostCard` | `src/lib/components/PostCard.svelte` | Hairline-ruled row (`border-b border-line py-6 sm:py-7`): meta row (accent date · reading time · `[tags]` right on `sm+`), title h2 (`text-base sm:text-lg`), description (`max-w-2xl text-sm muted`), mobile-only tag row. Group hover = title accent only. |
+| `PostCard` | `src/lib/components/PostCard.svelte` | Hairline-ruled row (`post-entry border-b border-line py-6 sm:py-7`): optional left `.post-thumb` 16:9 poster (`poster` with `cover` fallback; omitted when absent), then flex-1 content with meta row (accent date · reading time · `[tags]` right on `sm+`), title h2 (`text-base sm:text-lg`, `.post-entry-title`), description (`max-w-2xl text-sm muted`), mobile-only tag row. Hover/focus = accent title + 1px underline + left accent rail fade + accent thumb border; no lift/shadow/translate. |
 | `Pagination` | `src/lib/components/Pagination.svelte` | Path-based prev/numbers/next; flat `rounded-md border border-line` controls; current page accent fill + `accent-ink`; hidden when `pageCount <= 1`. |
 | `TagChips` | `src/lib/components/TagChips.svelte` | Bracketed `[tag]` text links to `/tags/<tag>` via `u()`; muted → accent hover; `large` prop toggles `text-sm` / `text-xs`. |
 | `PostPoster` | `src/lib/components/PostPoster.svelte` | Optional poster above the post title (see §7.3); `.post-poster` only, never `.fig`. |
-| `TableOfContents` | `src/lib/components/TableOfContents.svelte` | `// on this page` eyebrow; h2/h3 items with 1px left rail (`line-subtle` / active `accent`), `pl-3` / `pl-5`; active item tracked via IntersectionObserver; sticky in `w-60` aside at `lg+`. |
+| `TableOfContents` | `src/lib/components/TableOfContents.svelte` | `// on this page` eyebrow (`text-xs text-accent`); h2/h3 items with 1px left rail (`line-subtle` / active `accent`), `pl-3` / `pl-5`, active `text-accent` + `aria-current="location"`; active item tracked via IntersectionObserver (topmost heading in the top band); sticky in `w-60` aside at `lg+`. |
 | `ReadingProgress` | `src/lib/components/ReadingProgress.svelte` | Fixed top `h-0.5` accent bar, `z-50`, `pointer-events-none`, aria-hidden; width tracks scroll; mounted from layout and post page. |
 | `Footer` | `src/lib/components/Footer.svelte` | Artwork band + config-driven 4-column grid that stays 2 columns on mobile (see §4.4). |
 | `Comments` | `src/lib/components/Comments.svelte` | giscus; renders nothing until `giscus` IDs are set in `src/lib/config.ts`. |
@@ -551,17 +612,20 @@ Keep it that way unless a rule is genuinely cross-cutting (then add it to
   | `poster` | no | 16:9 image filename in `static/img/`; shown above title via `PostPoster`. |
   | `cover` | legacy | Accepted fallback only when `poster` is absent; new posts MUST use `poster`. |
 
-- Headings: use `##` / `###` in markdown; they feed the TOC and get CSS
-  prompts automatically. Only h2/h3 are collected for the TOC.
+- Headings: use `##` / `###` / `####` in markdown; they get CSS prompts (`# `,
+  `## `, `### `) automatically. Only h2/h3 are collected for the TOC.
 - Reading time, tag index, TOC extraction, and post sorting are computed at
   build time in `src/lib/server/` (`posts.ts`, `markdown.ts`). Anything under
   `src/lib/server/` MUST NOT be imported from components, routes' client
   code, or universal loads — it reads the filesystem and prerender-only.
-- Code fences get Shiki highlighting at build time; unknown languages degrade
-  to plain text rather than failing the build.
+- Code fences get Shiki highlighting at build time and are wrapped by the
+  build in `figure.code-block` with a `// <language>` label; language aliases
+  normalize, and unknown languages degrade to `// text` plain text rather
+  than failing the build.
 - Footnotes (`[^1]` / `[^1]: …`) are rewritten by the fence-aware
   `gfm-footnotes` preprocessor in `svelte.config.js` into `.footnotes`; GFM
-  tables, strikethrough and task lists work natively.
+  tables, strikethrough and task lists work natively (tables are wrapped by
+  `rehypeTableWrap` in a scrollable `.table-scroll` region).
 - Raw HTML in markdown is only for figures (`.fig` etc.) and data markup that
   follows these tokens; do not inline styles or hardcoded colors.
 - TOC ids come from `rehype-slug` and `github-slugger` on the same heading
@@ -651,7 +715,8 @@ Before shipping any UI/content change, confirm:
       200ms colors, and respects `prefers-reduced-motion`.
 - [ ] Any image follows §7 (generated grainy scene; hero/footer
       environment-led; poster via `poster` frontmatter + `.post-poster`, not
-      `.fig`; inline prose images via `.fig` variants).
+      `.fig`; essay list thumbnail via `.post-thumb` and omitted when no
+      poster is set; inline prose images via `.fig` variants).
 - [ ] Theme toggle, pre-paint script, and both theme-color metas still work;
       light-mode logo is `#1C2626`, dark-mode accent is `#E8C4B8`.
 - [ ] Internal links use `u()`, assets use `assetUrl()`, canonical URLs use
