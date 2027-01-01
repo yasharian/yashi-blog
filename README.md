@@ -11,11 +11,14 @@
 A personal blog about **how we can make a good memory** — SvelteKit (Svelte 5) + Tailwind CSS
 v4 + mdsvex, fully prerendered to static HTML and deployed free on GitHub Pages.
 
-The visual language is neo-brutalist and terminal-inspired, in the spirit of the
-Letta research index: mono-first typography (Fira Code), a single "radioactive"
-orange accent (`#EB5D00`), hairline structure (1px borders only, no shadows),
-cardless list layouts, a full-bleed hero scene, and a few memorable motions
-(blinking cursor, 200ms color transitions).
+The visual language is warm, paper-and-ink, terminal-inspired, in the spirit of
+the Letta research index: mono-first typography (Fira Code), a single muted
+terracotta accent (`#96543A` light / `#E8C4B8` dark), hairline structure
+(1px borders only, no shadows), cardless list layouts, square corners, a
+full-bleed hero scene, and a few restrained motions (blinking cursor, 200ms
+color transitions). The authoritative rulebook is
+[docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) — read it before changing styles
+or adding components.
 
 ```text
 src/posts/*.md  →  mdsvex + Shiki (build time)  →  build/posts/<slug>/index.html
@@ -154,5 +157,6 @@ styles live in `src/app.css` (Tailwind v4 `@theme` + custom layers) and
 ## Fonts
 
 Fira Code (mono-first — it carries headings, body, nav, everything), self-hosted via
-Fontsource — no external font requests. Light/dark theming follows `prefers-color-scheme`;
-dark mode is a `#202020` canvas with hairline rings instead of shadows.
+Fontsource — no external font requests. Dark is the default theme (`#1C2626` canvas);
+light (`#F2E8E2` paper) applies via the header toggle or OS preference when no explicit
+theme is stored. Separation comes from 1px hairlines, never shadows.
