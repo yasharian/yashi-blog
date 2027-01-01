@@ -12,13 +12,13 @@
 
 {#if pageCount > 1}
         <nav
-                class="nb-stagger mt-10 flex flex-wrap items-center justify-center gap-2 text-sm"
+                class="stagger mt-10 flex flex-wrap items-center justify-center gap-2 text-sm"
                 aria-label="Pagination"
         >
                 {#if page > 1}
                         <a
                                 href={link(page - 1)}
-                                class="nb-press rounded-none border-2 border-text px-3 py-1.5 font-medium hover:border-accent hover:text-accent"
+                                class="rounded-md border border-line px-3 py-1.5 transition-colors duration-200 hover:border-accent hover:text-accent"
                         >
                                 ← prev
                         </a>
@@ -27,13 +27,13 @@
                 {#each pages as n (n)}
                         {#if n === page}
                                 <span
-                                        class="rounded-none border-2 border-text bg-accent px-3 py-1.5 font-medium text-accent-ink"
+                                        class="rounded-md border border-accent bg-accent px-3 py-1.5 font-medium text-accent-ink"
                                         aria-current="page">{n}</span
                                 >
                         {:else}
                                 <a
                                         href={link(n)}
-                                        class="nb-press rounded-none border-2 border-text px-3 py-1.5 font-medium hover:border-accent hover:text-accent"
+                                        class="rounded-md border border-line px-3 py-1.5 transition-colors duration-200 hover:border-accent hover:text-accent"
                                 >
                                         {n}
                                 </a>
@@ -43,7 +43,7 @@
                 {#if page < pageCount}
                         <a
                                 href={link(page + 1)}
-                                class="nb-press rounded-none border-2 border-text px-3 py-1.5 font-medium hover:border-accent hover:text-accent"
+                                class="rounded-md border border-line px-3 py-1.5 transition-colors duration-200 hover:border-accent hover:text-accent"
                         >
                                 next →
                         </a>

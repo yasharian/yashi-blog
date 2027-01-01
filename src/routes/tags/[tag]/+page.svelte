@@ -14,17 +14,21 @@
 />
 
 <section class="py-10 sm:py-14">
-        <div class="nb-panel nb-reveal p-5 sm:p-8">
-                <p class="text-xs text-accent">// tag</p>
-                <div class="mt-3 flex flex-wrap items-end justify-between gap-4">
-                        <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">#{data.tag}</h1>
-                        <span class="nb-badge">
-                                {data.posts.length}
-                                {data.posts.length === 1 ? 'essay' : 'essays'}
-                        </span>
-                </div>
-                <a href={u('/tags')} class="nb-button mt-5">← all tags</a>
+        <p class="text-xs text-accent">// tag</p>
+        <div class="mt-3 flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
+                <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">#{data.tag}</h1>
+                <p class="text-xs text-muted">
+                        {data.posts.length}
+                        {data.posts.length === 1 ? 'essay' : 'essays'}
+                </p>
         </div>
+        <p class="mt-4 text-sm text-muted">
+                <a
+                        href={u('/tags')}
+                        class="text-accent transition-colors duration-200 hover:text-accent-hover"
+                        >← all tags</a
+                >
+        </p>
 </section>
 
-<PostList posts={data.posts} variant="brutal" />
+<PostList posts={data.posts} />

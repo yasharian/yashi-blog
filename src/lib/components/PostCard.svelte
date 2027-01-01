@@ -3,21 +3,11 @@
         import { formatDate } from '$lib/utils/format';
         import { u } from '$lib/utils/urls';
 
-        let {
-                post,
-                variant = 'index'
-        }: { post: PostMeta; variant?: 'index' | 'brutal' } = $props();
+        let { post }: { post: PostMeta } = $props();
 </script>
 
-<!-- Cardless research-index entry; tag pages can opt into the brutal card variant. -->
-<article
-        class={[
-                'group',
-                variant === 'brutal'
-                        ? 'nb-post'
-                        : 'nb-row border-b border-line py-6 sm:py-7'
-        ]}
->
+<!-- Cardless research-index entry: hairline rule, no box, no shadow. -->
+<article class="group border-b border-line py-6 sm:py-7">
         <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-xs text-muted">
                 <time datetime={post.date} class="text-accent">{formatDate(post.date)}</time>
                 <span aria-hidden="true">·</span>

@@ -20,7 +20,7 @@
         <Logo class="logo-fill--accent h-[clamp(240px,34vh,320px)] w-auto" />
 </section>
 
-<section class="nb-stagger pb-8 pt-8 sm:pb-10 sm:pt-10">
+<section class="stagger pb-8 pt-8 sm:pb-10 sm:pt-10">
         <p class="text-xs text-accent">// a blog about good memories</p>
         <h1 class="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl"># {site.name}</h1>
         <p class="mt-4 max-w-2xl text-sm leading-relaxed text-muted">{site.description}</p>
@@ -31,7 +31,7 @@
 <PostList posts={data.items} />
 <Pagination page={data.page} pageCount={data.pageCount} />
 
-<p class="nb-reveal nb-reveal--late mt-10 text-center text-xs text-muted/80">
+<p class="reveal reveal--late mt-10 text-center text-xs text-muted/80">
         {data.total}
         {data.total === 1 ? 'essay' : 'essays'} · page {data.page} of {data.pageCount}
 </p>
