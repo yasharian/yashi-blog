@@ -2,74 +2,111 @@
         import { page } from '$app/state';
         import { nav, site } from '$lib/config';
         import { u } from '$lib/utils/urls';
+        import { ui } from '$lib/stores/ui.svelte';
         import Logo from '$lib/components/Logo.svelte';
         import ThemeToggle from '$lib/components/ThemeToggle.svelte';
 
+        // Route-pattern identity — base-path independent.
         const path = $derived(page.url.pathname);
-        // Route-pattern identity — base-path independent (u('/') is compiled
-        // to a relative "./" on the client, so pathname comparison fails).
-        const isHome = $derived(page.route.id === '/');
-
-        /**
-         * Home opens as a poster: the masthead mark sits top-center and the
-         * header bar is off-screen. Once the mark has scrolled up past the
-         * header line it "docks" — the bar slides in with a small filled
-         * rendering of the same mark top-left. Every other route shows the
-         * header from the start.
-         */
-        let docked = $state(false);
 
         function isActive(href: string): boolean {
                 const full = u(href);
                 if (href === '/') return path === full || path === full.replace(/\/$/, '');
                 return path.startsWith(full);
         }
-
-        function measure(): void {
-                if (!isHome) {
-                        docked = true;
-                        return;
-                }
-                const masthead = document.getElementById('logo-masthead');
-                docked = masthead
-                        ? masthead.getBoundingClientRect().bottom <= 64
-                        : window.scrollY > 240;
-        }
-
-        // Re-measure on scroll/resize and after every route change.
-        $effect(() => {
-                void path;
-                measure();
-        });
 </script>
 
-<svelte:window onscroll={measure} onresize={measure} />
-
-<header
-        class="sticky top-0 z-40 border-b border-line bg-bg/90 backdrop-blur transition-all duration-200
-                {isHome && !docked ? 'pointer-events-none -translate-y-full opacity-0' : 'translate-y-0 opacity-100'}"
->
-        <div class="mx-auto flex h-14 max-w-4xl items-center justify-between px-4 sm:px-6">
-                <a
-                        href={u('/')}
-                        class="flex items-center gap-2.5 text-sm font-semibold tracking-tight"
+<header class="sticky top-0 z-40 border-b border-line bg-bg/90 backdrop-blur">
+        <div class="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4 sm:px-6">
+                <!-- Mobile menu trigger (drawer below lg) -->
+                <button
+                        type="button"
+                        onclick={() => (ui.drawerOpen = true)}
+                        class="inline-flex h-7 w-7 items-center justify-center rounded-md border border-line text-muted transition-colors duration-200 hover:border-accent hover:text-accent lg:hidden"
+                        aria-label="Open menu"
+                        title="Open menu"
                 >
+                        <svg
+                                class="h-3.5 w-3.5"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                aria-hidden="true"
+                        >
+                                <path d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                </button>
+
+                <!-- Brand -->
+                <a href={u('/')} class="flex items-center gap-2.5 text-sm font-semibold tracking-tight">
                         <Logo class="h-7 w-auto shrink-0" />
-                        <span>{site.name}</span>
+                        <span class="hidden sm:inline">{site.name}</span>
                         <span class="cursor-blink ml-0.5 text-accent" aria-hidden="true">_</span>
                 </a>
 
-                <nav class="flex items-center gap-4 text-sm sm:gap-5" aria-label="Main navigation">
-                        {#each nav as item (item.href)}
-                                <a
-                                        href={u(item.href)}
-                                        aria-current={isActive(item.href) ? 'page' : undefined}
-                                        class="transition-colors duration-200
-                                                {isActive(item.href) ? 'text-accent' : 'text-muted hover:text-text'}"
+                <div class="ml-auto flex items-center gap-3 sm:gap-4">
+                        <!-- Search trigger -->
+                        <button
+                                type="button"
+                                onclick={() => (ui.searchOpen = true)}
+                                class="hidden h-8 items-center gap-2 rounded-md border border-line px-2.5 text-xs text-muted transition-colors duration-200 hover:border-accent hover:text-accent sm:flex"
+                                aria-label="Search (Ctrl+K)"
+                                title="Search (Ctrl+K)"
+                        >
+                                <svg
+                                        class="h-3.5 w-3.5"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="2"
+                                        stroke-linecap="round"
+                                        aria-hidden="true"
                                 >
-                                        {item.label}
-                                </a>
-                        {/each}
+                                        <circle cx="11" cy="11" r="7" />
+                                        <path d="m20 20-3.5-3.5" />
+                                </svg>
+                                <span>search</span>
+                                <kbd>⌘K</kbd>
+                        </button>
+                        <button
+                                type="button"
+                                onclick={() => (ui.searchOpen = true)}
+                                class="inline-flex h-7 w-7 items-center justify-center rounded-md border border-line text-muted transition-colors duration-200 hover:border-accent hover:text-accent sm:hidden"
+                                aria-label="Search"
+                                title="Search"
+                        >
+                                <svg
+                                        class="h-3.5 w-3.5"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="2"
+                                        stroke-linecap="round"
+                                        aria-hidden="true"
+                                >
+                                        <circle cx="11" cy="11" r="7" />
+                                        <path d="m20 20-3.5-3.5" />
+                                </svg>
+                        </button>
+
+                        <!-- Primary nav (drawer covers below md) -->
+                        <nav
+                                class="hidden items-center gap-4 text-sm md:flex"
+                                aria-label="Main navigation"
+                        >
+                                {#each nav as item (item.href)}
+                                        <a
+                                                href={u(item.href)}
+                                                aria-current={isActive(item.href) ? 'page' : undefined}
+                                                class="transition-colors duration-200
+                                                        {isActive(item.href) ? 'text-accent' : 'text-muted hover:text-text'}"
+                                        >
+                                                {item.label}
+                                        </a>
+                                {/each}
+                        </nav>
 
                         <ThemeToggle />
 
@@ -81,6 +118,6 @@
                         >
                                 [rss]
                         </a>
-                </nav>
+                </div>
         </div>
 </header>

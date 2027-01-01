@@ -22,3 +22,10 @@ export interface TagSummary {
         tag: string;
         count: number;
 }
+
+/** Minimal essay summary for the docs-shell sidebar (no body, no TOC). */
+export interface NavEssay {
+        slug: string;
+        title: string;
+        date: string;
+}

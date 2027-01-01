@@ -19,6 +19,7 @@
         display: block;
         width: 100%;
         border: 1px solid var(--color-line);
+        border-radius: 8px;
 }
 
 .fig figcaption {
@@ -59,6 +60,7 @@
         aspect-ratio: 16 / 9;
         object-fit: cover;
         border: 1px solid var(--color-line);
+        border-radius: 8px;
         background-color: var(--color-surface-2);
 }
 
@@ -74,6 +76,7 @@
         aspect-ratio: 16 / 9;
         object-fit: cover;
         border: 1px solid var(--color-line);
+        border-radius: 6px;
         background-color: var(--color-surface-2);
         transition: border-color 200ms ease;
 }
@@ -94,7 +97,5 @@
         }
 }
 
-/* Home-page hero: full viewport width, framed by hairlines top and bottom */
-.fig--bleed {
-        margin: 0;
-}
+/* Home-page hero is content-width inside the docs shell (rounded hairline
+   frame, see Hero.svelte); the old full-bleed variant is retired. */

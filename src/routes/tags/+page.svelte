@@ -1,5 +1,6 @@
 <script lang="ts">
         import Seo from '$lib/components/Seo.svelte';
+        import Breadcrumbs from '$lib/components/Breadcrumbs.svelte';
         import { u } from '$lib/utils/urls';
         import type { PageProps } from './$types';
 
@@ -12,8 +13,9 @@
 
 <Seo title="Tags" description="Browse the essays by theme." path="/tags" />
 
-<section class="py-10 sm:py-14">
-        <p class="text-xs text-accent">// index</p>
+<section class="py-10 sm:py-12">
+        <Breadcrumbs items={[{ label: 'home', href: '/' }, { label: 'tags' }]} />
+        <p class="mt-6 text-xs text-accent">// index</p>
         <div class="mt-3 flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
                 <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl"># tags</h1>
                 <p class="text-xs text-muted">

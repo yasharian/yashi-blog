@@ -1,14 +1,16 @@
 <script lang="ts">
         import Seo from '$lib/components/Seo.svelte';
+        import Breadcrumbs from '$lib/components/Breadcrumbs.svelte';
         import { site } from '$lib/config';
         import { u } from '$lib/utils/urls';
 </script>
 
 <Seo title="About" description={`About ${site.name} and the person behind it.`} path="/about" />
 
-<section class="py-10 sm:py-14">
+<section class="py-10 sm:py-12">
         <div class="mx-auto max-w-3xl">
-                <p class="text-xs text-accent">// about</p>
+                <Breadcrumbs items={[{ label: 'home', href: '/' }, { label: 'about' }]} />
+                <p class="mt-6 text-xs text-accent">// about</p>
                 <h1 class="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
                         Why a blog about good memories?
                 </h1>

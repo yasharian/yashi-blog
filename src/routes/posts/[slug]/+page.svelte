@@ -13,6 +13,7 @@
 <script lang="ts">
         import type { Component } from 'svelte';
         import Seo from '$lib/components/Seo.svelte';
+        import Breadcrumbs from '$lib/components/Breadcrumbs.svelte';
         import TagChips from '$lib/components/TagChips.svelte';
         import TableOfContents from '$lib/components/TableOfContents.svelte';
         import ReadingProgress from '$lib/components/ReadingProgress.svelte';
@@ -41,18 +42,22 @@
 
 <ReadingProgress />
 
-<article class="py-10 sm:py-14">
+<article class="py-10 sm:py-12">
+        <div class="mx-auto max-w-3xl">
+                <Breadcrumbs
+                        items={[{ label: 'home', href: '/' }, { label: 'essays', href: '/' }, { label: post.title }]}
+                />
+        </div>
+
         {#if post.poster}
-                <div class="mx-auto max-w-3xl">
+                <div class="mx-auto mt-6 max-w-3xl">
                         <PostPoster file={post.poster} alt={post.title} />
                 </div>
         {/if}
 
-        <header class="mx-auto max-w-3xl">
+        <header class="mx-auto mt-2 max-w-3xl">
                 <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-xs text-muted">
-                        <time datetime={post.date} class="text-accent"
-                            >{formatDate(post.date)}</time
-                        >
+                        <time datetime={post.date} class="text-accent">{formatDate(post.date)}</time>
                         <span aria-hidden="true">·</span>
                         <span>{post.readingMinutes} min read</span>
                         <span class="ml-auto">
@@ -80,35 +85,45 @@
 
                                 {#if data.newer || data.older}
                                         <nav
-                                                class="mt-14 flex flex-col gap-4 border-t border-line pt-6 text-sm sm:flex-row sm:justify-between"
+                                                class="mt-14 grid grid-cols-1 gap-3 sm:grid-cols-2"
                                                 aria-label="Adjacent posts"
                                         >
                                                 {#if data.newer}
-                                                        <a href={u(`/posts/${data.newer.slug}`)} class="group">
+                                                        <a
+                                                                href={u(`/posts/${data.newer.slug}`)}
+                                                                class="group rounded-md border border-line px-4 py-3.5 transition-colors duration-200 hover:border-accent"
+                                                        >
+                                                                <span class="flex items-center gap-1.5 text-xs text-muted">
+                                                                        <span class="text-faint" aria-hidden="true">←</span>
+                                                                        // newer
+                                                                </span>
                                                                 <span
-                                                                        class="block text-xs text-muted"
-                                                                        >// newer</span
-                                                                >
-                                                                <span
-                                                                        class="text-accent transition-colors duration-200 group-hover:text-accent-hover"
-                                                                        >← {data.newer.title}</span
+                                                                        class="mt-1.5 block text-sm text-accent transition-colors duration-200 group-hover:text-accent-hover"
+                                                                        >{data.newer.title}</span
                                                                 >
                                                         </a>
+                                                {:else}
+                                                        <div class="hidden sm:block" aria-hidden="true"></div>
                                                 {/if}
+
                                                 {#if data.older}
                                                         <a
                                                                 href={u(`/posts/${data.older.slug}`)}
-                                                                class="group sm:text-right"
+                                                                class="group rounded-md border border-line px-4 py-3.5 transition-colors duration-200 hover:border-accent sm:text-right"
                                                         >
                                                                 <span
-                                                                        class="block text-xs text-muted"
-                                                                        >// older</span
+                                                                        class="flex items-center gap-1.5 text-xs text-muted sm:justify-end"
                                                                 >
+                                                                        // older
+                                                                        <span class="text-faint" aria-hidden="true">→</span>
+                                                                </span>
                                                                 <span
-                                                                        class="text-accent transition-colors duration-200 group-hover:text-accent-hover"
-                                                                        >{data.older.title} →</span
+                                                                        class="mt-1.5 block text-sm text-accent transition-colors duration-200 group-hover:text-accent-hover"
+                                                                        >{data.older.title}</span
                                                                 >
                                                         </a>
+                                                {:else}
+                                                        <div class="hidden sm:block" aria-hidden="true"></div>
                                                 {/if}
                                         </nav>
                                 {/if}

@@ -37,6 +37,10 @@
         --color-info: #60a5fa;
         --color-selection: #e8c4b833;
         --color-focus: #e8c4b8;
+
+        /* Floating overlays (search palette, mobile drawer) — the only
+           sanctioned shadow: separates a floating surface from the page. */
+        --shadow-overlay: 0 12px 32px rgb(0 0 0 / 0.28);
 }
 
 :root {
@@ -89,6 +93,17 @@
         }
 }
 
+/* Light theme overlay shadow — softer, since the paper background is bright. */
+:root[data-theme='light'] {
+        --shadow-overlay: 0 12px 32px rgb(28 38 38 / 0.18);
+}
+
+@media (prefers-color-scheme: light) {
+        :root:not([data-theme='dark']) {
+                --shadow-overlay: 0 12px 32px rgb(28 38 38 / 0.18);
+        }
+}
+
 @layer base {
         html {
                 scroll-behavior: smooth;
@@ -115,12 +130,76 @@
 }
 
 /* ---------------------------------------------------------------------------
-   Full-bleed helper — lets a figure span the whole viewport from inside the
-   centered content column (pairs with body { overflow-x: clip }).
+   Docs-shell chrome — kbd hints, thin scrollbars, collapsible groups and
+   overlay/page motion. (The old .full-bleed helper is retired: the hero and
+   footer art now sit inside the shell column.)
 --------------------------------------------------------------------------- */
-.full-bleed {
-        width: 100vw;
-        margin-left: calc(50% - 50vw);
+kbd {
+        display: inline-block;
+        border: 1px solid var(--color-line-subtle);
+        border-radius: 4px;
+        background-color: var(--color-surface);
+        padding: 0.05em 0.4em;
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        line-height: 1.4;
+        color: var(--color-muted);
+}
+
+/* Docs-shell helpers -------------------------------------------------------- */
+
+/* Thin, token-colored scrollbar for the sidebar / drawer / palette lists. */
+.sidebar-scroll {
+        scrollbar-width: thin;
+        scrollbar-color: var(--color-line) transparent;
+}
+
+/* Collapsible nav groups animate via the grid-rows trick — no JS measuring,
+   no max-height juggling. The inner wrapper clips during the transition. */
+.nav-collapse {
+        display: grid;
+        grid-template-rows: 0fr;
+        transition: grid-template-rows 220ms ease;
+}
+
+.nav-collapse--open {
+        grid-template-rows: 1fr;
+}
+
+.nav-collapse-inner {
+        min-height: 0;
+        overflow: hidden;
+        /* Collapsed groups are also hidden from the accessibility tree so
+           their links cannot be tabbed into or announced. */
+        visibility: hidden;
+        transition:
+                grid-template-rows 220ms ease,
+                visibility 220ms;
+}
+
+.nav-collapse--open .nav-collapse-inner {
+        visibility: visible;
+}
+
+/* Page content rises softly on client-side navigation; the shell stays put. */
+.page-rise {
+        animation: rise 380ms ease-out backwards;
+}
+
+/* Search palette pop: small, flat, no bounce. */
+.palette-pop {
+        animation: palette-pop 180ms ease-out backwards;
+}
+
+@keyframes palette-pop {
+        from {
+                opacity: 0;
+                transform: translateY(8px) scale(0.985);
+        }
+        to {
+                opacity: 1;
+                transform: none;
+        }
 }
 
 /* ---------------------------------------------------------------------------
@@ -259,16 +338,29 @@
         color: var(--color-accent);
 }
 
+/* Callout blockquotes (docs-style notes): hairline box on a surface fill
+   with a single accent left rail — the only 2px rail besides the reading
+   progress bar and the .aes figure underline. */
 .prose blockquote {
         margin-inline: 0;
         margin-bottom: 0;
-        border-left: 1px solid var(--color-line);
-        padding: 0.2em 0 0.2em 1.2em;
-        color: var(--color-muted);
+        border: 1px solid var(--color-line-subtle);
+        border-left: 2px solid var(--color-accent);
+        border-radius: 6px;
+        background-color: var(--color-surface);
+        padding: 0.9em 1.1em;
+        color: var(--color-text);
 }
 
 .prose blockquote > * + * {
         margin-top: 0.75em;
+}
+
+.prose blockquote > p:first-child::before {
+        content: '// ';
+        color: var(--color-accent);
+        font-weight: 600;
+        user-select: none;
 }
 
 .prose hr {
@@ -691,8 +783,14 @@
         .reveal,
         .reveal--late,
         .stagger > *,
-        .hero-reveal {
+        .hero-reveal,
+        .page-rise,
+        .palette-pop {
                 animation: none;
+        }
+
+        .nav-collapse {
+                transition: none;
         }
 
         .post-entry::before,

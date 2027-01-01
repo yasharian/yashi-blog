@@ -13,11 +13,11 @@
 <Seo title={site.name} description={site.description} path="/" />
 
 <!--
-        Poster opening, home page only: the brand mark, big and top-center.
-        Scrolling past it docks a small copy of the same mark into the header.
+        Home opening: the brand mark, centered, inside the docs shell — the
+        navbar above it is always visible.
 -->
-<section id="logo-masthead" class="logo-masthead flex justify-center pb-2 pt-14 sm:pt-16" aria-hidden="true">
-        <Logo class="logo-fill--accent h-[clamp(240px,34vh,320px)] w-auto" />
+<section id="logo-masthead" class="logo-masthead flex justify-center pb-2 pt-12 sm:pt-14" aria-hidden="true">
+        <Logo class="logo-fill--accent h-[clamp(180px,26vh,240px)] w-auto" />
 </section>
 
 <section class="stagger pb-8 pt-8 sm:pb-10 sm:pt-10">

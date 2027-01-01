@@ -3,19 +3,18 @@
         import { assetUrl } from '$lib/utils/urls';
 
         /**
-         * Full-bleed hero scene under the page heading — the Letta-research
-         * move: stark, monospaced UI above, atmospheric landscape below.
-         * Imagery must do narrative work; this one frames the blog's theme
-         * (scenes that stick) before a single entry is listed.
+         * Atmospheric scene under the home heading — stark, monospaced UI
+         * above, landscape below. Content-width inside the docs shell,
+         * framed by a hairline border and soft corners.
          */
         let { src = '/img/hero-days.png' }: { src?: string } = $props();
 </script>
 
-<figure class="full-bleed fig fig--bleed hero-reveal border-y border-line">
+<figure class="hero-reveal overflow-hidden rounded-md border border-line">
         <img
                 src={assetUrl(src)}
                 alt="Flat, grainy scene of a low sun sinking behind layered rocky ridges under an orange evening sky"
-                class="block h-[42vh] min-h-64 w-full object-cover sm:h-[46vh]"
+                class="block h-[36vh] min-h-56 w-full object-cover sm:h-[42vh]"
                 style={lqipStyle(src)}
                 loading="eager"
                 fetchpriority="high"

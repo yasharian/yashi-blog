@@ -30,8 +30,8 @@ that does narrative work.
 | 7 | **Dark is the default;** light applies via `:root[data-theme='light']` or OS preference when `data-theme='dark'` is not set. The pre-paint script in `app.html` prevents theme flash. |
 | 8 | **"Neo-brutalist" is an attitude, not a skin.** Allowed accents: literal `#` / `//` prompt glyphs, `[tag]` brackets, index numbering, the hairline directory grid, flat bordered controls. MUST NOT become boxed cards, thick borders, hard offset shadows, or bouncy motion. |
 | 9 | **Restrained motion only.** 200ms color transitions, small fade/rise entrances, blinking cursor, subtle hero zoom. No bounce, overshoot, spring, scale press, translate pop, or shadow pop. Always respect `prefers-reduced-motion`. |
-| 10 | **Page frame `max-w-4xl`**, prose `max-w-3xl`, descriptions `max-w-2xl`. |
-| 11 | **Header is sticky `h-14`** with a hairline bottom rule. On home, the masthead mark docks into it on scroll. |
+| 10 | **Docs shell `max-w-6xl`** (`px-4 sm:px-6`): fixed left sidebar (`w-64`, `lg+`) + content column + right TOC (`w-60`, posts). Prose `max-w-3xl`, descriptions `max-w-2xl`. |
+| 11 | **Header is sticky `h-14`** with a hairline bottom rule, always visible on every route. Search trigger (`⌘K` palette) + hamburger (mobile drawer, `<lg`) + nav + ThemeToggle + `[rss]`. |
 | 12 | **Footer keeps its artwork band and a grid that is ≥ 2 columns on mobile** (2 cols; 4-col `1.6fr 1fr 1fr 1fr` from `lg`). MUST NOT stack to a single column. |
 | 13 | **Post posters are separate from prose figures.** 16:9 poster above the title via frontmatter `poster` (`cover` fallback), styled with `.post-poster`, never `.fig`. |
 | 14 | **Every internal URL goes through `u()`**, every `static/` asset through `assetUrl()`, every canonical URL through `absolute()`. Deployment base path is `/yashi-blog`. |
@@ -203,7 +203,7 @@ painted flat via `.logo-fill` (`fill: var(--logo-fill, currentColor)`,
 
 | Role | Classes / rules | Notes |
 | --- | --- | --- |
-| Brand masthead | `Logo` at `h-[clamp(240px,34vh,320px)]` | Home only, top-center, inside `#logo-masthead` (`aria-hidden="true"`), `pt-14 sm:pt-16 pb-2`. |
+| Brand masthead | `Logo` at `h-[clamp(180px,26vh,240px)]` | Home only, top-center, inside `#logo-masthead` (`aria-hidden="true"`), `pt-12 sm:pt-14 pb-2`; the navbar stays visible above it. |
 | Page h1 | `text-3xl sm:text-4xl font-semibold tracking-tight` | Short/structural titles carry a literal `# ` prefix: `# Yashi Days`, `# all essays`, `# tags`, `#{tag}`. |
 | Long editorial h1 (About) | same size classes, no `#` prefix | A question headline reads better without a prompt. |
 | Post h1 | `text-2xl sm:text-3xl font-semibold leading-snug text-balance` | No `#` prefix; the title is the subject, not an index entry. |
@@ -237,9 +237,7 @@ painted flat via `.logo-fill` (`fill: var(--logo-fill, currentColor)`,
 - Lists: `ul` square markers, `ol` decimal, markers accent, `padding-left:
   1.4em`, `li + li` 0.4em; loose list blocks (`li > * + *`) 0.6em; nested
   lists 0.4em top margin.
-- Blockquote: `1px solid line` left rule, `1.2em` left padding, muted text,
-  zero inline/bottom margin (rhythm comes from `> * + *`), child spacing
-  0.75em.
+- Blockquote: docs-style **callout** — `surface` fill, `line-subtle` hairline box, 2px accent left rail (the sanctioned exception), `6px` radius, `0.9em 1.1em` padding, `text-text` body; the first paragraph gets an accent `// ` glyph via `::before`. Zero inline/bottom margin (rhythm comes from `> * + *`), child spacing 0.75em.
 - `hr`: `height: 0`, 1px `line-subtle` top border, `2.6em` vertical margin.
 - Inline `code`: `surface-2` fill, 1px `line-subtle` border, `4px` radius,
   `0.85em`, `overflow-wrap: anywhere` + `box-decoration-break: clone` so long
@@ -288,25 +286,27 @@ painted flat via `.logo-fill` (`fill: var(--logo-fill, currentColor)`,
 
 | Context | Width |
 | --- | --- |
-| Page frame (layout `<main>`, header inner, footer inner, home content) | `max-w-4xl` (`px-4 sm:px-6`) |
+| Shell frame (header inner, docs flex row, footer inner) | `max-w-6xl` (`px-4 sm:px-6`) |
+| Docs sidebar (left nav) | `w-64`, `hidden lg:block`, `sticky top-14`, hairline right rule |
 | Prose column (post body, About) | `max-w-3xl` |
 | Post header (meta, title, description, tags) | `max-w-3xl`, centered |
 | Descriptions, home lead, 404 copy | `max-w-2xl` |
 | Post TOC aside | `w-60`, `hidden lg:block`, offset by `gap-10` next to the prose column |
-| Full-bleed hero / footer art | `100vw` via `.full-bleed` (with `body { overflow-x: clip }`) |
 
-MUST NOT widen the page frame beyond `max-w-4xl` or let prose run wider than
+MUST NOT widen the shell beyond `max-w-6xl` or let prose run wider than
 `max-w-3xl`. MUST NOT introduce multi-column post lists.
 
 ### 4.2 Shell & responsive behavior
 
-- `body` has `overflow-x: clip` to allow full-bleed imagery without horizontal
-  scrollbars.
+- `body` has `overflow-x: clip`.
 - Layout order: `<ReadingProgress />`, flex column `min-h-screen` → `Header` →
-  `<main class="mx-auto w-full max-w-4xl flex-1 px-4 sm:px-6">` → `Footer`.
+  docs flex row (`mx-auto max-w-6xl items-start px-4 sm:px-6`) = `Sidebar` +
+  `<main class="min-w-0 flex-1 lg:pl-8">` (children wrapped in `{#key
+  page.url.pathname}` + `.page-rise`) → `Footer`; `MobileDrawer` and
+  `SearchPalette` render outside the column as fixed overlays.
 - Breakpoints follow Tailwind defaults (`sm` 640px, `md` 768px, `lg` 1024px).
-- Standard page header block: `py-10 sm:py-14`; home intro:
-  `pb-8 pt-8 sm:pb-10 sm:pt-10`.
+- Standard page header block: `py-10 sm:py-12` (post/tag/about use a
+  breadcrumb row first); home intro: `pb-8 pt-8 sm:pb-10 sm:pt-10`.
 - Mobile rules that MUST be preserved:
   - **Footer grid stays `grid-cols-2` on mobile** (`sm:` does not change it;
     `lg:` becomes `grid-cols-[1.6fr_1fr_1fr_1fr]`). It MUST NOT become one
@@ -317,23 +317,73 @@ MUST NOT widen the page frame beyond `max-w-4xl` or let prose run wider than
   - PostCard tags move to their own row on mobile (`sm:hidden`) instead of
     squeezing the meta row.
 
-### 4.3 Header & home masthead-dock
+### 4.3 Header (docs navbar)
 
 - `<header>`: `sticky top-0 z-40 h-14`, `border-b border-line`, `bg-bg/90
-  backdrop-blur`, inner `max-w-4xl` flex row, `px-4 sm:px-6`.
-- Left: wordmark link → `Logo` (`h-7 w-auto`), `site.name` (`text-sm
-  font-semibold tracking-tight`), blinking accent `_` (`cursor-blink`,
-  `aria-hidden`). Right: nav from `$lib/config` (`text-sm`, active =
-  `text-accent` + `aria-current="page"`, inactive = `text-muted
-  hover:text-text`), `ThemeToggle`, `[rss]` text link (muted → accent hover,
-  `aria-label="RSS feed"`).
-- **Home-only docking:** on `/`, the header is hidden and shifted up
-  (`-translate-y-full opacity-0 pointer-events-none`) until the
-  `#logo-masthead` mark scrolls past the header line (`bottom <= 64`, with a
-  `scrollY > 240` fallback). It then slides in (`transition-all duration-200`)
-  and its top-left mark takes over. Every other route shows the header from
-  the start. Active state uses route identity, not pathname string compare,
-  to stay base-path safe.
+  backdrop-blur`, inner `max-w-6xl` flex row, `px-4 sm:px-6`. **Always visible
+  on every route** — the former home masthead-dock is retired.
+- Left: hamburger button (`lg:hidden`, bordered 28px square, opens the
+  `MobileDrawer`), then the wordmark link → `Logo` (`h-7 w-auto`), `site.name`
+  (`hidden sm:inline`), blinking accent `_`.
+- Right: search trigger (bordered `h-8 rounded-md` control with magnifier
+  icon + `search` label + `⌘K` kbd, `hidden sm:flex`; icon-only variant below
+  `sm`), nav from `$lib/config` (`hidden md:flex`, active = `text-accent`),
+  `ThemeToggle`, `[rss]` link.
+- `ui.searchOpen` / `ui.drawerOpen` live in `$lib/stores/ui.svelte.ts`; the
+  navbar only flips them. Active nav state uses route identity (pathname
+  prefix via `u()`), not raw `import.meta.env` values.
+
+### 4.3.1 Docs sidebar (Langfuse-style nav tree)
+
+- `Sidebar.svelte` (`lg+`): `sticky top-14 h-[calc(100vh-3.5rem)] w-64
+  overflow-y-auto` + `.sidebar-scroll` (thin token scrollbar) + `lg:border-r
+  border-line-subtle`.
+- `SidebarNav.svelte` renders the tree for both the sidebar and the drawer:
+  `// guide` (welcome, about), `// essays` (every post, newest first,
+  `formatShortDate` on the right), `// tags` (each tag + count).
+- Group headers are toggle buttons with a rotating chevron; bodies collapse
+  via the `.nav-collapse` grid-rows trick (`220ms ease`) and are
+  `visibility: hidden` when collapsed (no tab/announce). Essays open by
+  default; tags start collapsed.
+- Items: `rounded-md px-2.5 py-1.5`, active = `bg-surface font-medium
+  text-accent` + `aria-current="page"`, inactive = `text-muted hover:bg-surface/60
+  hover:text-text`. Active state compares `page.url.pathname` with `u()`
+  hrefs (base-safe).
+- Sidebar data comes from `+layout.server.ts` (`navEssays`, `navTags`) so the
+  tree is fully present in the prerendered HTML.
+
+### 4.3.2 Mobile drawer
+
+- `MobileDrawer.svelte` (`<lg`): fixed inset-0, `z-50`; backdrop
+  (`bg-bg/70 backdrop-blur-sm`, fade 150ms) and panel (`w-72 max-w-[85vw]`,
+  `border-r border-line bg-bg`, fly -24px → 0, 200ms). Closes on backdrop
+  click, Escape, and every navigation (`onNavigate`). Locks body scroll while
+  open. Durations go through `motionDuration()` (reduced motion → 0).
+
+### 4.3.3 Search palette (⌘K)
+
+- `SearchPalette.svelte`: fixed inset-0 `z-[60]`; backdrop as above; panel
+  `max-w-xl rounded-lg border border-line bg-bg shadow-overlay
+  .palette-pop` (180ms ease-out rise + 0.985 scale pop).
+- Header row: accent `›` prompt + input (`placeholder: search essays…`) +
+  `esc` kbd. Results `ul[role=listbox]` (`max-h-[46vh]`): title + truncated
+  description; active row `bg-surface` + accent title, hover/`mouseenter` and
+  ↑/↓ both move it; `no matches` empty state; footer kbd legend.
+- Global shortcuts (window keydown): `⌘K` / `Ctrl K` toggle, `/` opens (when
+  not typing), Escape closes, Enter opens the active result via `goto()`.
+- Index is `/search-index.json` (prerendered, title/description/tags/href via
+  `u()`), fetched lazily on first open.
+
+### 4.3.4 Breadcrumbs & post pagination
+
+- `Breadcrumbs.svelte`: `home › essays › <current>` trail (`text-xs`, `›`
+  separators `text-faint`); links muted → accent hover; the last item is
+  plain `text-text` with `aria-current="page"`. Used on post, tags, tag
+  detail and about pages, directly above the eyebrow.
+- Post prev/next (adjacent essays) render as two bordered boxes
+  (`rounded-md border border-line px-4 py-3.5`, `hover:border-accent`,
+  `sm:grid-cols-2`): `// newer` / `// older` eyebrow with `←`/`→` glyph,
+  accent title below. Missing side renders an empty spacer (`hidden sm:block`).
 
 ### 4.4 Footer
 
@@ -343,7 +393,7 @@ MUST NOT widen the page frame beyond `max-w-4xl` or let prose run wider than
   `h-[36vh] min-h-56 w-full object-cover object-bottom` (the scene is composed
   with its subject at the bottom edge), `loading="lazy"`, descriptive alt.
   When no `footerArt` is set, the footer simply gets `border-t border-line`.
-- **Columns grid:** `max-w-4xl`, `px-4 py-10 sm:px-6`,
+- **Columns grid:** `max-w-6xl`, `px-4 py-10 sm:px-6`,
   `grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-[1.6fr_1fr_1fr_1fr]`:
   1. **brand** — `Logo` (`logo-fill--accent h-9 w-auto`), `site.name`
      (`text-sm font-semibold`), `site.author` (`text-xs muted`), `© {year}`
@@ -382,10 +432,15 @@ MUST NOT widen the page frame beyond `max-w-4xl` or let prose run wider than
   - `ReadingProgress` bar `h-0.5` (2px) accent line at viewport top
     (`fixed inset-x-0 top-0 z-50`, width transition 150ms ease-out).
 - **Radius:** square by default. Allowed: `rounded-md` on bordered controls
-  (pagination, theme toggle, 404 CTA), `rounded-sm` on 24px project icons,
-  `4px` inline code, `6px` code blocks. MUST NOT round cards/sections/images.
-- **Elevation:** none. No `box-shadow`, `drop-shadow`, or glow. The sticky
-  header's `backdrop-blur` + `bg-bg/90` is the only translucent layer.
+  (pagination, theme toggle, 404 CTA), sidebar items/active pills, search
+  trigger, prev/next boxes and drawer/palette rows; `rounded-lg` on the
+  search palette panel; `6px` on code blocks, callout blockquotes and
+  `.post-thumb`; `8px` on the hero, posters and `.fig` images; `4px` on
+  inline code and `kbd`; `rounded-sm` on 24px project icons. MUST NOT round
+  sections/table rows/list entries.
+- **Elevation:** none on in-flow surfaces. The single sanctioned shadow is
+  `--shadow-overlay` (theme token, softer in light mode) on the two floating
+  overlays only — the search palette and the mobile drawer.
 - **Interactive affordance:** buttons/toggles/pagination are `border border-line`
   flat controls; hover shifts border/text to accent over 200ms. The 404 CTA
   uses `border-accent text-accent` and on hover fills `bg-accent` with
@@ -430,8 +485,12 @@ and helpers live in `src/app.css`; there is no animation library.
 | `.hero-reveal` | home hero figure | `rise` 560ms ease-out 180ms backwards |
 | `.hero-reveal:hover img` | home hero image | `transform: scale(1.015)` over `700ms ease` (the only scale motion) |
 | `.cursor-blink` | header wordmark `_` | `cursor-blink` 1.1s `step-end` infinite (opacity 1 → 0 → 1) |
-| Header dock | home header reveal | `transition-all duration-200` slide/opacity |
+| Header dock | retired — the navbar is always visible (docs shell). |
 | Hover colors | links, nav, tags, rows, controls | `transition-colors duration-200` |
+| `.nav-collapse` | sidebar/drawer groups | grid-rows `0fr → 1fr` + visibility, `220ms ease`; chevron `rotate-90` `transition-transform 200ms` |
+| `.page-rise` | layout `{#key}` wrapper | `rise` 380ms ease-out backwards on route change |
+| `.palette-pop` | search panel | 180ms ease-out, opacity + `translateY(8px)` + `scale(0.985)` → none |
+| Drawer / palette backdrop | `MobileDrawer`, `SearchPalette` | svelte `fade` 150ms; drawer panel `fly` -24px 200ms (through `motionDuration()`) |
 | Post entry hover/focus | `PostCard` essay rows | 1px accent rail `.post-entry::before` opacity 200ms ease; title `.post-entry-title` color + underline `text-decoration-color` 200ms ease; `.post-thumb img` border-color 200ms ease. Pointer hover gated `@media (hover: hover)`; focus via `:has(.post-entry-title:focus-visible)` |
 | Reading progress | top bar | `transition-[width] duration-150 ease-out` |
 | Prose links | `.prose a` | `transition: color 200ms ease` |
@@ -445,7 +504,8 @@ and helpers live in `src/app.css`; there is no animation library.
 - MUST NOT add scroll-jacking, parallax, typewriter text, or looping ambient
   decoration beyond the single blinking cursor.
 - Entrances MUST NOT exceed ~560ms (except the hero's 700ms hover push-in) and
-  MUST use `ease-out` with opacity/10–12px translate only.
+  MUST use `ease-out` with opacity/10–12px translate only. Overlay pop is
+  capped at 180ms with ≤ 8px movement and ≤ 1.5% scale.
 
 ### 6.3 Reduced motion (mandatory)
 
@@ -454,8 +514,10 @@ Every animation/transition helper MUST have a
 `.reveal`, `.reveal--late`, `.stagger > *`, `.hero-reveal`, `.hero-reveal img`
 transition, `.hero-reveal:hover img` transform, `.logo-masthead .logo-fill`,
 `.cursor-blink`, `.post-entry::before`, `.post-entry-title`, `.post-thumb img`,
-and `.prose a` are all disabled today. Any new motion MUST be added to that
-block (or ship its own reduced-motion rule).
+`.page-rise`, `.palette-pop`, `.nav-collapse`, and `.prose a` are all disabled
+today. Any new motion MUST be added to that block (or ship its own
+reduced-motion rule). JS-driven overlay durations go through `motionDuration()`
+(`src/lib/stores/ui.svelte.ts`), which returns 0 under reduced motion.
 
 ---
 
@@ -484,11 +546,13 @@ block (or ship its own reduced-motion rule).
 
 ### 7.2 Home hero (`Hero.svelte`)
 
-- Full-bleed (`full-bleed fig fig--bleed hero-reveal border-y border-line`),
-  sits **below** the intro copy and **above** the post list.
-- Image: `h-[42vh] min-h-64 w-full object-cover sm:h-[46vh]`, `loading="eager"`,
-  `fetchpriority="high"`, default `/img/hero-days.png` via `assetUrl()`.
-- Framed only by top and bottom 1px `line` rules — no side border, no radius.
+- **Content-width inside the docs shell** (not full-bleed): `figure` with
+  `rounded-md border border-line overflow-hidden`, below the intro copy and
+  above the post list.
+- Image: `h-[36vh] min-h-56 w-full object-cover sm:h-[42vh]`,
+  `loading="eager"`, `fetchpriority="high"`, default `/img/hero-days.png` via
+  `assetUrl()`.
+- The old `.full-bleed` / `.fig--bleed` combination is retired.
 
 ### 7.3 Post poster (`PostPoster.svelte`)
 
@@ -525,15 +589,14 @@ Raw HTML inside markdown is allowed for figures:
 ```
 
 - `.fig` — `margin: 2.5rem 0`; `img` block, full width, 1px `line` border,
-  square corners; `figcaption` `0.75rem/1.5`, muted, centered, `0.75rem` gap.
+  `8px` radius, square corners otherwise; `figcaption` `0.75rem/1.5`, muted,
+  centered, `0.75rem` gap.
 - `.fig--wide` — breaks `5rem` out of the prose column on ≥ 768px
   (`width: calc(100% + 5rem); margin-left: -2.5rem`); resets to 100% below
   `md`.
-- `.aes` — adds a 2px accent rule under the image (the one sanctioned accent
-  underline).
-- `.fig--bleed` — `margin: 0`; used by `Hero` together with `.full-bleed` so
-  the image spans the viewport; not for prose figures.
-- Figures never get shadows, rounded corners, or background shells.
+- `.fig--bleed` is retired (the hero is content-width inside the docs shell).
+- Figures never get shadows or background shells; images carry the sanctioned
+  `8px` radius only.
 - Image `src` in markdown should be site-relative to the deployed base or use
   `/yashi-blog/img/...` only when the deployment is fixed; prefer `assetUrl()`
   in components and document raw markdown image paths knowing the base path is
@@ -548,7 +611,11 @@ Raw HTML inside markdown is allowed for figures:
 | Component | Path | Contract |
 | --- | --- | --- |
 | `Seo` | `src/lib/components/Seo.svelte` | Wraps svelte-meta-tags: appends `— {site.name}` to titles except path `/`; canonical via `absolute(path)`; OpenGraph + Twitter card; `type="article"` for posts with published time + tags; `noindex` option. Pages MUST NOT hand-write `<title>` or meta tags (only layout fallback title exists). |
-| `Header` | `src/lib/components/Header.svelte` | Sticky `h-14`, hairline bottom rule, `bg-bg/90 backdrop-blur`. Wordmark (Logo + name + blinking `_`), config-driven nav with accent active state, `ThemeToggle`, `[rss]` link. Home docking behavior as in §4.3. |
+| `Header` | `src/lib/components/Header.svelte` | Sticky `h-14` docs navbar, hairline bottom rule, `bg-bg/90 backdrop-blur`, always visible. Hamburger (`lg:hidden`), wordmark (Logo + name + blinking `_`), search trigger (`⌘K`), config-driven nav with accent active state (`hidden md:flex`), `ThemeToggle`, `[rss]` link. |
+| `Sidebar` / `SidebarNav` | `src/lib/components/` | Desktop docs sidebar (`lg+`, `w-64`, sticky, hairline right rule) and the shared nav tree (guide / essays / tags groups, collapsible, active pill). Data via `+layout.server.ts`. See §4.3.1. |
+| `MobileDrawer` | `src/lib/components/MobileDrawer.svelte` | `<lg` overlay drawer mirroring the sidebar tree; fade backdrop + fly panel; closes on backdrop/Escape/navigation. See §4.3.2. |
+| `SearchPalette` | `src/lib/components/SearchPalette.svelte` | `⌘K` command palette over `/search-index.json`; filtering, ↑↓/Enter keyboard flow, `.palette-pop` entrance. See §4.3.3. |
+| `Breadcrumbs` | `src/lib/components/Breadcrumbs.svelte` | `home › … › current` trail used on post/tags/tag/about pages. See §4.3.4. |
 | `Logo` | `src/lib/components/Logo.svelte` | Inline SVG yashi-face mark; flat filled via `.logo-fill`; takes a `class` prop; MUST NOT ship a baked fill/stroke overrides. |
 | `ThemeToggle` | `src/lib/components/ThemeToggle.svelte` | 28px square bordered control; toggles `data-theme`, persists `localStorage.theme`, syncs OS + storage events; aria-label and title describe the action. |
 | `Hero` | `src/lib/components/Hero.svelte` | Full-bleed framed scene below the home heading; defaults to `/img/hero-days.png`; eager + high priority; `.hero-reveal`. |
@@ -569,9 +636,10 @@ Keep it that way unless a rule is genuinely cross-cutting (then add it to
 
 ### 8.2 Page recipes
 
-- **Home (`/`)** — `#logo-masthead` (accent logo mark, rise animation) →
-  intro `<section class="stagger">` with `// a blog about good memories`,
-  `# Yashi Days`, `max-w-2xl` description → `<Hero />` → `<PostList />` →
+- **Home (`/`)** — `#logo-masthead` (accent logo mark, rise animation,
+  `clamp(180px,26vh,240px)`, navbar visible above) → intro `<section
+  class="stagger">` with `// a blog about good memories`, `# Yashi Days`,
+  `max-w-2xl` description → content-width framed `<Hero />` → `<PostList />` →
   `<Pagination />` → `reveal reveal--late` centered `N essays · page x of y`.
 - **Archive (`/page/[n]`)** — `// archive`, `# all essays`, meta
   `Page x of y · N essays`, `PostList`, `Pagination`. Page 1 lives at `/`.
@@ -585,11 +653,12 @@ Keep it that way unless a rule is genuinely cross-cutting (then add it to
   It MUST remain a hairline directory grid — never boxed/shadowed cards.
 - **Tag detail (`/tags/[tag]`)** — `// tag`, `#tag` + `N essays`, `← all tags`
   accent link, then the standard cardless `PostList`.
-- **Post (`/posts/[slug]`)** — optional poster (`max-w-3xl`) → header
-  (`max-w-3xl`: meta date · reading time · section count, h1, description,
-  large `TagChips`) → row (`gap-10`): body column (`max-w-3xl .prose`) +
-  adjacent posts (`border-t border-line`, `// newer` / `// older` labels,
-  accent titles) + `Comments`; right aside at `lg+`: sticky TOC.
+- **Post (`/posts/[slug]`)** — breadcrumb row (`home › essays › title`) →
+  optional poster (`max-w-3xl`) → header (`max-w-3xl`: meta date · reading
+  time · section count, h1, description, large `TagChips`) → row (`gap-10`):
+  body column (`max-w-3xl .prose`, callout blockquotes) + prev/next bordered
+  boxes (`// newer` / `// older`) + `Comments`; right aside at `lg+`: sticky
+  TOC.
 - **About (`/about`)** — `max-w-3xl` column, `// about`, question h1 without
   `#`, `.prose` body, closing line with accent link.
 - **404 / error (`+error.svelte`)** — centered `min-h-[50vh]`, accent 6xl
@@ -672,22 +741,30 @@ src/
 ├── lib/
 │   ├── config.ts              site / nav / POSTS_PER_PAGE / giscus / footerArt /
 │   │                          footerLinks / footerProjects — the only config surface
-│   ├── types.ts               PostMeta / TocItem / TagSummary (server-safe)
+│   ├── stores/
+│   │   └── ui.svelte.ts       shared overlay state: searchOpen / drawerOpen /
+│   │                          motionDuration() reduced-motion helper
+│   ├── types.ts               PostMeta / TocItem / TagSummary / NavEssay (server-safe)
 │   ├── server/                BUILD-TIME ONLY (node:fs) — never import elsewhere
 │   │   ├── posts.ts           scans src/posts/*.md, frontmatter, reading time, tags
 │   │   └── markdown.ts        TOC extraction (github-slugger, fence-aware)
-│   ├── components/            see §8.1
+│   ├── components/            see §8.1 (Header, Sidebar/SidebarNav, MobileDrawer,
+│   │                          SearchPalette, Breadcrumbs, Hero, PostList, …)
 │   ├── styles/figures.css     .fig variants + .post-poster (imported by app.css)
 │   └── utils/                 u()/assetUrl()/absolute(), formatDate, paginate
 ├── posts/*.md                 essays (frontmatter: title, date, description, tags, poster? / legacy cover?)
 ├── routes/
 │   ├── +layout.ts             prerender = true, trailingSlash = 'always'
-│   ├── +layout.svelte         fonts, Header/Footer, ReadingProgress
+│   ├── +layout.server.ts      sidebar data for the docs shell (navEssays, navTags)
+│   ├── +layout.svelte         fonts, docs shell (Header + Sidebar + main + Footer),
+│   │                          MobileDrawer + SearchPalette overlays
 │   ├── +page.svelte           home = page 1 (masthead, intro, hero, index)
 │   ├── page/[n]/              pagination pages (n ≥ 2)
-│   ├── posts/[slug]/          post page: poster, header, body via import.meta.glob, TOC aside, comments
+│   ├── posts/[slug]/          post page: breadcrumbs, poster, body via
+│   │                          import.meta.glob, TOC aside, prev/next, comments
 │   ├── tags/, tags/[tag]/     hairline directory grid; per-tag listing
 │   ├── about/                 about page
+│   ├── search-index.json/     prerendered ⌘K palette index (+server.ts)
 │   ├── rss.xml/+server.ts     prerendered RSS 2.0
 │   └── sitemap.xml/+server.ts prerendered sitemap
 └── static/img/                poster/cover + hero + footer scenes and brand/footer icons
@@ -709,10 +786,12 @@ Before shipping any UI/content change, confirm:
       borders, no new radius on surfaces; no card shells around list entries.
 - [ ] Fira Code only; `#` / `//` prompts are CSS or literal label text, not
       duplicated; headings use the scale in §3.1.
-- [ ] Layout stays within `max-w-4xl` / `max-w-3xl` / `max-w-2xl`; footer grid
-      stays ≥ 2 columns on mobile; hero is full-bleed and hairline-framed.
+- [ ] Layout stays within the `max-w-6xl` docs shell / `max-w-3xl` prose /
+      `max-w-2xl` descriptions; sidebar `w-64` at `lg+`; footer grid stays ≥ 2
+      columns on mobile; hero is content-width and hairline-framed.
 - [ ] Motion is from the §6.1 inventory (or stricter), ≤ 560ms entrances,
-      200ms colors, and respects `prefers-reduced-motion`.
+      200ms colors, and respects `prefers-reduced-motion` (including
+      `motionDuration()` for JS overlays).
 - [ ] Any image follows §7 (generated grainy scene; hero/footer
       environment-led; poster via `poster` frontmatter + `.post-poster`, not
       `.fig`; essay list thumbnail via `.post-thumb` and omitted when no
