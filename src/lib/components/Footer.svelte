@@ -1,5 +1,6 @@
 <script lang="ts">
         import { footerArt, footerLinks, footerProjects, site } from '$lib/config';
+        import { lqipStyle } from '$lib/image-lqip';
         import { assetUrl, u } from '$lib/utils/urls';
         import Logo from '$lib/components/Logo.svelte';
 
@@ -40,6 +41,7 @@
                                 src={assetUrl(footerArt)}
                                 alt="Flat, grainy landscape closing the page, its subject resting along the bottom of the frame"
                                 class="block h-[36vh] min-h-56 w-full object-cover object-bottom"
+                                style={lqipStyle(footerArt, 'bottom')}
                                 loading="lazy"
                         />
                 </div>
@@ -106,6 +108,7 @@
                                                                         height="24"
                                                                         loading="lazy"
                                                                         class="h-6 w-6 shrink-0 rounded-sm border border-line object-cover"
+                                                                        style={lqipStyle(project.icon)}
                                                                 />
                                                                 <span
                                                                         class="text-sm text-muted transition-colors duration-200 group-hover:text-accent"

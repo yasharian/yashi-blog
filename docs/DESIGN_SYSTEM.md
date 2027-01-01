@@ -421,6 +421,11 @@ that block (or ship its own reduced-motion rule).
 - `static/img/` currently holds: `hero-days.{svg,png}`, `footer-scene.{svg,png}`,
   `cover-days-stick.svg`, `cover-memory-palace.svg`, `cover-notebook.svg`,
   `hobbab-emblem.png`.
+- Large raster art must ship a **tiny low-quality preview** so the placeholder
+  paints before the full image arrives: 32px-wide WebP data URIs live in
+  `src/lib/image-lqip.ts` and are applied with `lqipStyle()` on Hero, Footer
+  artwork, and PostPoster. No extra request, no JS. Regenerate after replacing
+  an image with `python3 scripts/gen_lqip.py`.
 
 ### 7.2 Home hero (`Hero.svelte`)
 

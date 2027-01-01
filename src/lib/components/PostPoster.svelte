@@ -1,4 +1,5 @@
 <script lang="ts">
+        import { lqipStyle } from '$lib/image-lqip';
         import { assetUrl } from '$lib/utils/urls';
 
         /**
@@ -19,6 +20,7 @@
                         {alt}
                         width="1200"
                         height="675"
+                        style={lqipStyle(`/img/${file}`)}
                         loading="eager"
                         fetchpriority="high"
                         decoding="async"

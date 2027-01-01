@@ -1,4 +1,5 @@
 <script lang="ts">
+        import { lqipStyle } from '$lib/image-lqip';
         import { assetUrl } from '$lib/utils/urls';
 
         /**
@@ -15,6 +16,7 @@
                 src={assetUrl(src)}
                 alt="Flat, grainy scene of a low sun sinking behind layered rocky ridges under an orange evening sky"
                 class="block h-[42vh] min-h-64 w-full object-cover sm:h-[46vh]"
+                style={lqipStyle(src)}
                 loading="eager"
                 fetchpriority="high"
         />
