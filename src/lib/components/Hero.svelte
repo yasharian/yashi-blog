@@ -10,7 +10,7 @@
         let { src = '/img/hero-days.png' }: { src?: string } = $props();
 </script>
 
-<figure class="full-bleed fig fig--bleed border-y border-line">
+<figure class="full-bleed fig fig--bleed nb-hero nb-reveal border-y border-line">
         <img
                 src={assetUrl(src)}
                 alt="Flat, grainy scene of a low sun sinking behind layered rocky ridges under an orange evening sky"

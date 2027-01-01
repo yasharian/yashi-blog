@@ -16,6 +16,11 @@ const POSTS_DIR = path.resolve(process.cwd(), 'src/posts');
 
 let cache: PostMeta[] | null = null;
 
+/** Frontmatter image keys: non-empty string filenames only. */
+function pickImage(value: unknown): string | undefined {
+        return typeof value === 'string' && value.trim() ? value.trim() : undefined;
+}
+
 function parsePost(filename: string): PostMeta {
         const raw = fs.readFileSync(path.join(POSTS_DIR, filename), 'utf8');
         const { data, content } = matter(raw);
@@ -30,7 +35,7 @@ function parsePost(filename: string): PostMeta {
                 tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
                 readingMinutes: Math.max(1, Math.round(words / 220)),
                 toc: extractToc(content),
-                cover: typeof data.cover === 'string' && data.cover ? data.cover : undefined
+                poster: pickImage(data.poster) ?? pickImage(data.cover)
         };
 }
 

@@ -21,7 +21,7 @@ cardless list layouts, a full-bleed hero scene, and a few memorable motions
 src/posts/*.md  →  mdsvex + Shiki (build time)  →  build/posts/<slug>/index.html
 ```
 
-- Markdown posts with frontmatter (`title`, `date`, `description`, `tags`, optional `cover`)
+- Markdown posts with frontmatter (`title`, `date`, `description`, `tags`, optional `poster`; legacy `cover` still accepted)
 - Home with pagination (6 per page), full-bleed hero, post pages with sticky TOC + reading progress
 - Tag index + per-tag pages, About, 404, RSS (`/rss.xml`), sitemap (`/sitemap.xml`)
 - SEO via svelte-meta-tags on every page; giscus comments (fill in your IDs)
@@ -48,7 +48,7 @@ title: "My post"
 date: "2027-01-02"
 description: "One-line summary for cards, SEO and RSS."
 tags: ["learning", "memory"]
-cover: "cover-days-stick.svg"  # optional — file in static/img/
+poster: "cover-days-stick.svg"  # optional 16:9 image in static/img/ (above title; `cover` also accepted as fallback)
 ---
 
 Body markdown. GFM tables work; footnotes (`[^1]`) become the NOTES section;

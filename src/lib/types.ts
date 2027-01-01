@@ -14,8 +14,8 @@ export interface PostMeta {
         tags: string[];
         readingMinutes: number;
         toc: TocItem[];
-        /** Optional cover image filename inside src/lib/assets/posts/ */
-        cover?: string;
+        /** Optional 16:9 poster filename inside static/img/ (frontmatter `poster`, falling back to `cover`) */
+        poster?: string;
 }
 
 export interface TagSummary {

@@ -349,22 +349,38 @@
         stroke: none !important;
 }
 
-/* Force the mark into the single accent color (masthead poster). */
+/* Force the mark into the single accent color (masthead poster, footer). */
 .logo-fill--accent {
         --logo-fill: var(--color-accent);
 }
 
-/* Poster entrance for the masthead mark — one quiet motion, then stillness. */
-.logo-masthead .logo-fill {
-        animation: logo-rise 500ms ease-out both;
+/* Light mode: the face reads as deep green ink (#1C2626), the dark-mode canvas colour. */
+:root[data-theme='light'] .logo-fill--accent {
+        --logo-fill: #1c2626;
 }
 
-@keyframes logo-rise {
-        from {
-                opacity: 0;
-                transform: translateY(12px);
+@media (prefers-color-scheme: light) {
+        :root:not([data-theme='dark']) .logo-fill--accent {
+                --logo-fill: #1c2626;
         }
-        to {
+}
+
+/* Neo-brutalist stamp entrance for the masthead mark — quick overshoot, then stillness. */
+.logo-masthead .logo-fill {
+        transform-origin: 50% 70%;
+        animation: logo-stamp 620ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes logo-stamp {
+        0% {
+                opacity: 0;
+                transform: translateY(-24px) rotate(-7deg) scale(0.82);
+        }
+        70% {
+                opacity: 1;
+                transform: translateY(5px) rotate(2.5deg) scale(1.04);
+        }
+        100% {
                 opacity: 1;
                 transform: none;
         }
@@ -373,6 +389,243 @@
 @media (prefers-reduced-motion: reduce) {
         .logo-masthead .logo-fill {
                 animation: none;
+        }
+}
+
+/* ---------------------------------------------------------------------------
+   Neo-brutalist kit — used by the tag pages and the home-page motion layer.
+   Thick ink borders, hard offset shadows, snappy press/hover shifts.
+--------------------------------------------------------------------------- */
+.nb-panel {
+        border: 2px solid var(--color-text);
+        background: var(--color-surface);
+        box-shadow: 6px 6px 0 var(--color-accent);
+}
+
+.nb-tag-card {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 0.75rem;
+        border: 2px solid var(--color-text);
+        background: var(--color-surface);
+        box-shadow: 4px 4px 0 var(--color-accent);
+        padding: 0.9rem 1rem;
+        transition:
+                transform 140ms cubic-bezier(0.2, 1.4, 0.4, 1),
+                box-shadow 140ms cubic-bezier(0.2, 1.4, 0.4, 1),
+                background-color 140ms ease;
+}
+
+.nb-tag-card:hover {
+        transform: translate(-3px, -3px);
+        box-shadow: 7px 7px 0 var(--color-accent);
+        background: var(--color-surface-2);
+}
+
+.nb-tag-card:active {
+        transform: translate(0, 0);
+        box-shadow: 2px 2px 0 var(--color-accent);
+}
+
+.nb-badge {
+        border: 2px solid var(--color-text);
+        background: var(--color-accent);
+        color: var(--color-accent-ink);
+        padding: 0.1rem 0.45rem;
+        font-size: 0.75rem;
+        font-weight: 600;
+        line-height: 1.4;
+        white-space: nowrap;
+}
+
+.nb-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        border: 2px solid var(--color-text);
+        background: var(--color-surface);
+        padding: 0.35rem 0.7rem;
+        font-size: 0.8125rem;
+        font-weight: 600;
+        line-height: 1.5;
+        box-shadow: 3px 3px 0 var(--color-accent);
+        transition:
+                transform 140ms cubic-bezier(0.2, 1.4, 0.4, 1),
+                box-shadow 140ms cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+.nb-button:hover {
+        transform: translate(-2px, -2px);
+        box-shadow: 5px 5px 0 var(--color-accent);
+}
+
+.nb-button:active {
+        transform: translate(0, 0);
+        box-shadow: 1px 1px 0 var(--color-accent);
+}
+
+.nb-post {
+        border: 2px solid var(--color-text);
+        background: var(--color-surface);
+        box-shadow: 4px 4px 0 var(--color-accent);
+        padding: 1rem 1.1rem;
+        transition:
+                transform 150ms cubic-bezier(0.2, 1.4, 0.4, 1),
+                box-shadow 150ms cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+.nb-post:hover {
+        transform: translate(-2px, -2px);
+        box-shadow: 6px 6px 0 var(--color-accent);
+}
+
+/* Home-page motion layer: staggered, overshooting entrance + snappy row hover. */
+/* `backwards` (not `both`) so the entrance never pins `transform` and blocks hover nudges. */
+.nb-reveal {
+        animation: nb-rise 560ms cubic-bezier(0.2, 1.25, 0.35, 1) backwards;
+}
+
+.nb-reveal--late {
+        animation-delay: 420ms;
+}
+
+.nb-stagger > * {
+        animation: nb-rise 520ms cubic-bezier(0.2, 1.25, 0.35, 1) backwards;
+        animation-delay: 400ms;
+}
+
+.nb-stagger > *:nth-child(1) {
+        animation-delay: 80ms;
+}
+.nb-stagger > *:nth-child(2) {
+        animation-delay: 140ms;
+}
+.nb-stagger > *:nth-child(3) {
+        animation-delay: 200ms;
+}
+.nb-stagger > *:nth-child(4) {
+        animation-delay: 260ms;
+}
+.nb-stagger > *:nth-child(5) {
+        animation-delay: 320ms;
+}
+.nb-stagger > *:nth-child(6) {
+        animation-delay: 380ms;
+}
+
+@keyframes nb-rise {
+        0% {
+                opacity: 0;
+                transform: translateY(18px);
+        }
+        72% {
+                opacity: 1;
+                transform: translateY(-3px);
+        }
+        100% {
+                opacity: 1;
+                transform: none;
+        }
+}
+
+/* Index rows: nudge right and flash an accent spine on hover/focus. */
+.nb-row {
+        position: relative;
+        transition: transform 170ms cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+.nb-row::before {
+        content: '';
+        position: absolute;
+        left: -2px;
+        top: 50%;
+        width: 4px;
+        height: 0;
+        background: var(--color-accent);
+        transform: translateY(-50%);
+        transition: height 170ms cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+.nb-row:hover,
+.nb-row:focus-within {
+        transform: translateX(8px);
+}
+
+.nb-row:hover::before,
+.nb-row:focus-within::before {
+        height: 72%;
+}
+
+.nb-row:active {
+        transform: translateX(4px);
+}
+
+/* Hero band: reveal after the intro copy, then slow push-in on hover. */
+.nb-hero {
+        overflow: hidden;
+}
+
+.nb-hero.nb-reveal {
+        animation-delay: 240ms;
+}
+
+.nb-hero img {
+        transform-origin: center;
+        transition: transform 700ms cubic-bezier(0.2, 1, 0.3, 1);
+}
+
+.nb-hero:hover img {
+        transform: scale(1.025);
+}
+
+/* Pagination buttons: pop off the page, then snap back on press. */
+.nb-press {
+        transition:
+                transform 140ms cubic-bezier(0.2, 1.4, 0.4, 1),
+                box-shadow 140ms cubic-bezier(0.2, 1.4, 0.4, 1),
+                color 200ms ease,
+                border-color 200ms ease;
+}
+
+.nb-press:hover {
+        transform: translate(-2px, -2px);
+        box-shadow: 3px 3px 0 var(--color-accent);
+}
+
+.nb-press:active {
+        transform: translate(0, 0);
+        box-shadow: 1px 1px 0 var(--color-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+        .nb-reveal,
+        .nb-stagger > * {
+                animation: none;
+        }
+
+        .nb-row,
+        .nb-row::before,
+        .nb-hero img,
+        .nb-press,
+        .nb-tag-card,
+        .nb-button,
+        .nb-post {
+                transition: none;
+        }
+
+        .nb-row:hover,
+        .nb-row:focus-within,
+        .nb-row:active,
+        .nb-hero:hover img,
+        .nb-press:hover,
+        .nb-press:active,
+        .nb-tag-card:hover,
+        .nb-tag-card:active,
+        .nb-button:hover,
+        .nb-button:active,
+        .nb-post:hover {
+                transform: none;
         }
 }
 

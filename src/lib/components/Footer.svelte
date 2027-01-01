@@ -46,7 +46,7 @@
         {/if}
 
         <div class="mx-auto max-w-4xl px-4 py-10 sm:px-6">
-                <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
+                <div class="grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
                         <div>
                                 <Logo class="logo-fill--accent h-9 w-auto" />
                                 <p class="mt-4 text-sm font-semibold text-text">{site.name}</p>

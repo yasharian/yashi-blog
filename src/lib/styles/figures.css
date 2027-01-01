@@ -47,9 +47,19 @@
         border-bottom: 2px solid var(--color-accent);
 }
 
-/* Hero cover at the top of a post (rendered by PostCover.svelte) */
-.fig--hero {
-        margin: 0 0 2.25rem;
+/* Post poster above the title (rendered by PostPoster.svelte).
+   Deliberately separate from .fig so it never reads as prose content. */
+.post-poster {
+        margin: 0 0 2.5rem;
+}
+
+.post-poster img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+        border: 1px solid var(--color-line);
+        background-color: var(--color-surface-2);
 }
 
 /* Home-page hero: full viewport width, framed by hairlines top and bottom */

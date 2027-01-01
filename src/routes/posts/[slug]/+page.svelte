@@ -16,7 +16,7 @@
         import TagChips from '$lib/components/TagChips.svelte';
         import TableOfContents from '$lib/components/TableOfContents.svelte';
         import ReadingProgress from '$lib/components/ReadingProgress.svelte';
-        import PostCover from '$lib/components/PostCover.svelte';
+        import PostPoster from '$lib/components/PostPoster.svelte';
         import Comments from '$lib/components/Comments.svelte';
         import { formatDate } from '$lib/utils/format';
         import { u } from '$lib/utils/urls';
@@ -42,6 +42,12 @@
 <ReadingProgress />
 
 <article class="py-10 sm:py-14">
+        {#if post.poster}
+                <div class="mx-auto max-w-3xl">
+                        <PostPoster file={post.poster} alt={post.title} />
+                </div>
+        {/if}
+
         <header class="mx-auto max-w-3xl">
                 <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-xs text-muted">
                         <time datetime={post.date} class="text-accent"
@@ -66,8 +72,6 @@
         <div class="mt-10 flex gap-10">
                 <div class="min-w-0 flex-1">
                         <div class="mx-auto max-w-3xl">
-                                <PostCover file={post.cover} alt={post.title} />
-
                                 {#if Body}
                                         <div class="prose">
                                                 <Body />
